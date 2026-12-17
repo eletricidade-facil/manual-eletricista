@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calculadora de dimensionamento de circuitos elétricos, corrente de projeto, queda de tensão, bitola de referência e disjuntor.">
+  <title>Circuitos e Cabos — Manual do Eletricista</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f6f8;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+    }
+
+    /* Topo / Navegação */
+    .topo {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-bottom: 3px solid #f59e0b;
+      padding: 14px 16px;
+    }
+
+    .topo-conteudo {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .marca {
+      text-decoration: none;
+      color: #f59e0b;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .marca span {
+      color: #ffffff;
+    }
+
+    .menu-sistema {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .menu-sistema a {
+      text-decoration: none;
+      color: #e2e8f0;
+      padding: 7px 12px;
+      border-radius: 5px;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    .menu-sistema a.ativo,
+    .menu-sistema a:hover {
+      background-color: #f59e0b;
+      color: #0f172a;
+    }
+
+    /* Conteúdo principal */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    .titulo-pagina {
+      margin: 0 0 6px 0;
+      font-size: 1.45rem;
+      color: #0f172a;
+    }
+
+    .subtitulo-pagina {
+      margin: 0 0 16px 0;
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    .painel {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .grid-campos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .campo label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+      color: #1e293b;
+    }
+
+    .campo input,
+    .campo select {
+      width: 100%;
+      padding: 9px;
+      border: 1px solid #94a3b8;
+      border-radius: 5px;
+      font-size: 1rem;
+      background-color: #ffffff;
+    }
+
+    .acoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn-calcular {
+      background-color: #f59e0b;
+      color: #0f172a;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-limpar {
+      background-color: #e2e8f0;
+      color: #1e293b;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .erro {
+      margin-top: 12px;
+      color: #b91c1c;
+      font-weight: bold;
+      font-size: 0.92rem;
+    }
+
+    .resultado {
+      margin-top: 16px;
+      padding: 14px;
+      background-color: #f8fafc;
+      border-left: 4px solid #f59e0b;
+      border-radius: 4px;
+      display: none;
+    }
+
+    .resultado h2 {
+      margin: 0 0 8px 0;
+      font-size: 1.05rem;
+      color: #0f172a;
+    }
+
+    .resultado p {
+      margin: 4px 0;
+      font-size: 0.95rem;
+      color: #1e293b;
+    }
+
+    .alerta-norma {
+      margin-top: 10px;
+      padding: 10px;
+      background-color: #fef3c7;
+      border-radius: 5px;
+      font-size: 0.88rem;
+      color: #78350f;
+    }
+
+    /* Rodapé */
+    .rodape {
+      background-color: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 18px 16px;
+      font-size: 0.88rem;
+      margin-top: 24px;
+    }
+
+    .rodape p {
+      margin: 4px 0;
+    }
+
+    .rodape a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topo">
+    <div class="topo-conteudo">
+      <a href="index.html" class="marca">Manual do <span>Eletricista</span></a>
+      <div id="menu-principal"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="titulo-pagina">Dimensionamento de Circuitos e Cabos</h1>
+    <p class="subtitulo-pagina">Estimativa de corrente de projeto, queda de tensão, bitola de referência e disjuntor.</p>
+
+    <section class="painel">
+      <div class="grid-campos">
+        <div class="campo">
+          <label for="circ-sistema">Sistema / Ligação</label>
+          <select id="circ-sistema">
+            <option value="mono">Monofásico (Fase + Neutro)</option>
+            <option value="bi">Bifásico (Fase + Fase)</option>
+            <option value="tri">Trifásico (3 Fases)</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="circ-v">Tensão Nominal — V (Volts)</label>
+          <input type="number" id="circ-v" step="any" placeholder="Ex: 220">
+        </div>
+        <div class="campo">
+          <label for="circ-p">Potência — P (Watts)</label>
+          <input type="number" id="circ-p" step="any" placeholder="Ex: 4400">
+        </div>
+        <div class="campo">
+          <label for="circ-fp">Fator de Potência (cos φ)</label>
+          <input type="number" id="circ-fp" step="0.01" min="0.1" max="1" value="1">
+        </div>
+        <div class="campo">
+          <label for="circ-dist">Distância — L (metros)</label>
+          <input type="number" id="circ-dist" step="any" placeholder="Ex: 15">
+        </div>
+        <div class="campo">
+          <label for="circ-bitola">Bitola do Cabo (mm²)</label>
+          <select id="circ-bitola">
+            <option value="auto">Sugerir automaticamente</option>
+            <option value="1.5">1,5 mm²</option>
+            <option value="2.5">2,5 mm²</option>
+            <option value="4">4,0 mm²</option>
+            <option value="6">6,0 mm²</option>
+            <option value="10">10,0 mm²</option>
+            <option value="16">16,0 mm²</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="acoes">
+        <button type="button" class="btn-calcular" onclick="calcularCircuito()">Dimensionar Circuito</button>
+        <button type="button" class="btn-limpar" onclick="limparCircuito()">Limpar</button>
+      </div>
+
+      <div id="circ-erro" class="erro"></div>
+
+      <div id="circ-resultado" class="resultado">
+        <h2>Resumo do Circuito:</h2>
+        <p id="circ-res-ib"></p>
+        <p id="circ-res-bitola"></p>
+        <p id="circ-res-queda"></p>
+        <p id="circ-res-disjuntor"></p>
+        <div id="circ-res-aviso" class="alerta-norma"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="rodape-principal" class="rodape"></footer>
+
+  <script src="menu.js"></script>
+  <script>
+    const tabelasBitolas = [
+      { mm2: 1.5, refCorrente: 15.5, disjSugerido: 10 },
+      { mm2: 2.5, refCorrente: 21, disjSugerido: 16 },
+      { mm2: 4, refCorrente: 28, disjSugerido: 20 },
+      { mm2: 6, refCorrente: 36, disjSugerido: 25 },
+      { mm2: 10, refCorrente: 50, disjSugerido: 40 },
+      { mm2: 16, refCorrente: 68, disjSugerido: 50 }
+    ];
+
+    function lerNumero(id) {
+      const texto = document.getElementById(id).value.trim();
+      if (texto === '') return null;
+      const numero = parseFloat(texto);
+      return isNaN(numero) ? null : numero;
+    }
+
+    function calcularQuedaTensaoVolts(sistema, corrente, comprimentoM, secaoMm2) {
+      const rho = 0.01724;
+      if (sistema === 'tri') {
+        return (Math.sqrt(3) * rho * comprimentoM * corrente) / secaoMm2;
+      }
+      return (2 * rho * comprimentoM * corrente) / secaoMm2;
+    }
+
+    function calcularCircuito() {
+      const erroEl = document.getElementById('circ-erro');
+      const resBox = document.getElementById('circ-resultado');
+      erroEl.textContent = '';
+      resBox.style.display = 'none';
+
+      const sistema = document.getElementById('circ-sistema').value;
+      const V = lerNumero('circ-v');
+      const P = lerNumero('circ-p');
+      const fp = lerNumero('circ-fp');
+      const dist = lerNumero('circ-dist');
+      const bitolaEscolha = document.getElementById('circ-bitola').value;
+
+      if (V === null || V <= 0 || P === null || P <= 0) {
+        erroEl.textContent = 'Informe Tensão (V) e Potência (W) maiores que zero.';
+        return;
+      }
+      if (fp === null || fp <= 0 || fp > 1) {
+        erroEl.textContent = 'O Fator de Potência (cos φ) deve estar entre 0,01 e 1,00.';
+        return;
+      }
+      if (dist === null || dist <= 0) {
+        erroEl.textContent = 'Informe a distância em metros maior que zero.';
+        return;
+      }
+
+      const Ib = sistema === 'tri' ? P / (Math.sqrt(3) * V * fp) : P / (V * fp);
+
+      let secaoEscolhida = null;
+      if (bitolaEscolha === 'auto') {
+        for (let i = 0; i < tabelasBitolas.length; i++) {
+          const item = tabelasBitolas[i];
+          const quedaV = calcularQuedaTensaoVolts(sistema, Ib, dist, item.mm2);
+          const quedaPct = (quedaV / V) * 100;
+          if (item.refCorrente >= Ib && quedaPct <= 4) {
+            secaoEscolhida = item;
+            break;
+          }
+        }
+        if (!secaoEscolhida) {
+          secaoEscolhida = tabelasBitolas[tabelasBitolas.length - 1];
+        }
+      } else {
+        const valorManual = parseFloat(bitolaEscolha);
+        secaoEscolhida = tabelasBitolas.find(function (item) { return item.mm2 === valorManual; }) || {
+          mm2: valorManual,
+          refCorrente: null,
+          disjSugerido: null
+        };
+      }
+
+      const deltaV = calcularQuedaTensaoVolts(sistema, Ib, dist, secaoEscolhida.mm2);
+      const deltaPct = (deltaV / V) * 100;
+
+      const disjTexto = secaoEscolhida.disjSugerido
+        ? 'Disjuntor de referência: até <strong>' + secaoEscolhida.disjSugerido + ' A</strong> (validar com Ib e instalação).'
+        : 'Confira o disjuntor conforme a carga e o cabo escolhido.';
+
+      let avisoTexto = '<strong>Atenção técnica (NBR 5410):</strong> Referência rápida de bancada. ';
+      avisoTexto += deltaPct > 4
+        ? 'Queda de <strong>' + deltaPct.toFixed(2) + '%</strong> (acima de 4% de referência) — avalie aumentar a bitola. '
+        : 'Queda de <strong>' + deltaPct.toFixed(2) + '%</strong> (dentro da referência de até 4%). ';
+      avisoTexto += 'Confira sempre método de instalação, agrupamento, temperatura, DR/DPS e seções mínimas.';
+
+      document.getElementById('circ-res-ib').innerHTML = '<strong>Corrente de Projeto (Ib):</strong> ' + Ib.toFixed(2) + ' A';
+      document.getElementById('circ-res-bitola').innerHTML = '<strong>Bitola avaliada:</strong> ' + secaoEscolhida.mm2.toString().replace('.', ',') + ' mm²';
+      document.getElementById('circ-res-queda').innerHTML = '<strong>Queda de Tensão estimada:</strong> ' + deltaV.toFixed(2) + ' V (' + deltaPct.toFixed(2) + '%)';
+      document.getElementById('circ-res-disjuntor').innerHTML = '<strong>Proteção:</strong> ' + disjTexto;
+      document.getElementById('circ-res-aviso').innerHTML = avisoTexto;
+      resBox.style.display = 'block';
+    }
+
+    function limparCircuito() {
+      document.getElementById('circ-sistema').value = 'mono';
+      ['circ-v', 'circ-p', 'circ-dist'].forEach(function (id) {
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('circ-fp').value = '1';
+      document.getElementById('circ-bitola').value = 'auto';
+      document.getElementById('circ-erro').textContent = '';
+      document.getElementById('circ-resultado').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

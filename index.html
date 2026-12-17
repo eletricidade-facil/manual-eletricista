@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calculadoras elétricas gratuitas, Lei de Ohm, dimensionamento de circuitos, montagem de QDC e guias práticos para eletricistas.">
+  <title>Manual do Eletricista — Ferramentas e Guias Práticos</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f6f8;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+    }
+
+    /* Topo / Navegação */
+    .topo {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-bottom: 3px solid #f59e0b;
+      padding: 14px 16px;
+    }
+
+    .topo-conteudo {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .marca {
+      text-decoration: none;
+      color: #f59e0b;
+      font-size: 1.25rem;
+      font-weight: bold;
+    }
+
+    .marca span {
+      color: #ffffff;
+    }
+
+    .menu-sistema {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .menu-sistema a {
+      text-decoration: none;
+      color: #e2e8f0;
+      padding: 7px 12px;
+      border-radius: 5px;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    .menu-sistema a.ativo,
+    .menu-sistema a:hover {
+      background-color: #f59e0b;
+      color: #0f172a;
+    }
+
+    /* Banner de boas-vindas */
+    .hero {
+      background-color: #1e293b;
+      color: #ffffff;
+      padding: 36px 16px;
+      text-align: center;
+    }
+
+    .hero-conteudo {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px 0;
+      font-size: 1.9rem;
+      color: #ffffff;
+    }
+
+    .hero p {
+      margin: 0 0 20px 0;
+      color: #cbd5e1;
+      font-size: 1.05rem;
+    }
+
+    .hero-botoes {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-primario {
+      text-decoration: none;
+      background-color: #f59e0b;
+      color: #0f172a;
+      font-weight: bold;
+      padding: 11px 20px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    .btn-secundario {
+      text-decoration: none;
+      background-color: transparent;
+      color: #ffffff;
+      border: 1px solid #94a3b8;
+      font-weight: bold;
+      padding: 11px 20px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    /* Conteúdo principal */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 28px 16px;
+    }
+
+    .titulo-secao {
+      margin: 0 0 14px 0;
+      font-size: 1.3rem;
+      color: #0f172a;
+      border-left: 4px solid #f59e0b;
+      padding-left: 10px;
+    }
+
+    .grade-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h3 {
+      margin: 0 0 8px 0;
+      font-size: 1.1rem;
+      color: #0f172a;
+    }
+
+    .card p {
+      margin: 0 0 14px 0;
+      font-size: 0.92rem;
+      color: #475569;
+    }
+
+    .card a.link-card {
+      text-decoration: none;
+      color: #b45309;
+      font-weight: bold;
+      font-size: 0.92rem;
+    }
+
+    .card a.link-card:hover {
+      text-decoration: underline;
+    }
+
+    /* Guias / Dicas práticas */
+    .grade-guias {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .guia-item {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .guia-item h4 {
+      margin: 0 0 6px 0;
+      font-size: 1rem;
+      color: #1e293b;
+    }
+
+    .guia-item p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    /* Aviso de segurança */
+    .aviso-seguranca {
+      background-color: #fef3c7;
+      border: 1px solid #f59e0b;
+      border-radius: 8px;
+      padding: 14px 16px;
+      color: #78350f;
+      font-size: 0.92rem;
+    }
+
+    /* Rodapé */
+    .rodape {
+      background-color: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 18px 16px;
+      font-size: 0.88rem;
+      margin-top: 24px;
+    }
+
+    .rodape p {
+      margin: 4px 0;
+    }
+
+    .rodape a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topo">
+    <div class="topo-conteudo">
+      <a href="index.html" class="marca">Manual do <span>Eletricista</span></a>
+      <div id="menu-principal"></div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-conteudo">
+      <h1>Ferramentas e consultas rápidas para o dia a dia na elétrica</h1>
+      <p>Calcule corrente, queda de tensão, Lei de Ohm e organize quadros de distribuição direto no navegador — sem complicação.</p>
+      <div class="hero-botoes">
+        <a href="circuitos.html" class="btn-primario">Dimensionar Circuito</a>
+        <a href="ohm.html" class="btn-secundario">Calculadora Lei de Ohm</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <h2 class="titulo-secao">Ferramentas de Cálculo</h2>
+    <div class="grade-cards">
+      <article class="card">
+        <div>
+          <h3>Lei de Ohm e Potência</h3>
+          <p>Descubra tensão (V), corrente (A), resistência (Ω) ou potência (W) preenchendo dois valores.</p>
+        </div>
+        <a href="ohm.html" class="link-card">Abrir calculadora →</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <h3>Circuitos e Cabos</h3>
+          <p>Estime corrente de projeto, queda de tensão no trecho, bitola de referência e disjuntor.</p>
+        </div>
+        <a href="circuitos.html" class="link-card">Dimensionar agora →</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <h3>Montagem de QDC</h3>
+          <p>Liste os circuitos de iluminação, TUGs e TUEs, some as cargas e consulte a corrente aproximada.</p>
+        </div>
+        <a href="quadro.html" class="link-card">Montar quadro →</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <h3>Consulta Técnica</h3>
+          <p>Tabelas rápidas de bitolas comerciais, referências de campo e lembretes de boas práticas.</p>
+        </div>
+        <a href="consulta.html" class="link-card">Ver tabelas →</a>
+      </article>
+    </div>
+
+    <h2 class="titulo-secao">Situações Comuns de Serviço</h2>
+    <div class="grade-guias">
+      <div class="guia-item">
+        <h4>Circuito de Chuveiro Elétrico</h4>
+        <p>Use a calculadora de circuitos informando potência, tensão e distância até o quadro para conferir corrente e queda de tensão.</p>
+      </div>
+      <div class="guia-item">
+        <h4>Tomadas e Iluminação Separadas</h4>
+        <p>Organize cada ambiente no montador de QDC para visualizar a carga instalada antes de definir a divisão final.</p>
+      </div>
+      <div class="guia-item">
+        <h4>Conferência de Disjuntores e Cabos</h4>
+        <p>Consulte a tabela rápida de referência e valide sempre o método de instalação e o agrupamento de condutores.</p>
+      </div>
+    </div>
+
+    <div class="aviso-seguranca">
+      <strong>Aviso de segurança e responsabilidade:</strong> As calculadoras e tabelas deste site servem como apoio prático de consulta. Toda instalação ou manutenção elétrica deve ser executada com o circuito desenergizado, equipamentos de proteção adequados e respeitando a <strong>NBR 5410</strong> e a <strong>NR-10</strong>.
+    </div>
+  </main>
+
+  <footer id="rodape-principal" class="rodape"></footer>
+
+  <script src="menu.js"></script>
+</body>
+</html>

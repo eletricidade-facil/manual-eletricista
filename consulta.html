@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tabela rápida de bitolas comerciais, corrente de referência, disjuntores e boas práticas na montagem elétrica.">
+  <title>Consulta Técnica — Manual do Eletricista</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f6f8;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+    }
+
+    /* Topo / Navegação */
+    .topo {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-bottom: 3px solid #f59e0b;
+      padding: 14px 16px;
+    }
+
+    .topo-conteudo {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .marca {
+      text-decoration: none;
+      color: #f59e0b;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .marca span {
+      color: #ffffff;
+    }
+
+    .menu-sistema {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .menu-sistema a {
+      text-decoration: none;
+      color: #e2e8f0;
+      padding: 7px 12px;
+      border-radius: 5px;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    .menu-sistema a.ativo,
+    .menu-sistema a:hover {
+      background-color: #f59e0b;
+      color: #0f172a;
+    }
+
+    /* Conteúdo principal */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    .titulo-pagina {
+      margin: 0 0 6px 0;
+      font-size: 1.45rem;
+      color: #0f172a;
+    }
+
+    .subtitulo-pagina {
+      margin: 0 0 16px 0;
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    .painel {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .painel h2 {
+      margin-top: 0;
+      font-size: 1.1rem;
+      color: #0f172a;
+    }
+
+    .tabela-responsiva {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+
+    th,
+    td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #1e293b;
+      color: #ffffff;
+    }
+
+    ul {
+      margin: 8px 0 0 0;
+      padding-left: 20px;
+      line-height: 1.5;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    /* Rodapé */
+    .rodape {
+      background-color: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 18px 16px;
+      font-size: 0.88rem;
+      margin-top: 24px;
+    }
+
+    .rodape p {
+      margin: 4px 0;
+    }
+
+    .rodape a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topo">
+    <div class="topo-conteudo">
+      <a href="index.html" class="marca">Manual do <span>Eletricista</span></a>
+      <div id="menu-principal"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="titulo-pagina">Manual Técnico e Consulta Rápida</h1>
+    <p class="subtitulo-pagina">Referências práticas de campo para o dia a dia do eletricista.</p>
+
+    <section class="painel">
+      <h2>Bitolas Comerciais e Referência de Bancada</h2>
+      <div class="tabela-responsiva">
+        <table>
+          <thead>
+            <tr>
+              <th>Seção (mm²)</th>
+              <th>Corrente de Referência</th>
+              <th>Disjuntor de Referência</th>
+              <th>Uso Típico de Consulta</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1,5 mm²</td>
+              <td>15,5 A</td>
+              <td>10 A</td>
+              <td>Circuitos de iluminação (conferir queda de tensão e agrupamento)</td>
+            </tr>
+            <tr>
+              <td>2,5 mm²</td>
+              <td>21 A</td>
+              <td>16 A</td>
+              <td>Tomadas de uso geral (TUGs) e circuitos de uso comum</td>
+            </tr>
+            <tr>
+              <td>4,0 mm²</td>
+              <td>28 A</td>
+              <td>20 A</td>
+              <td>Circuitos dedicados de média potência / trechos com maior distância</td>
+            </tr>
+            <tr>
+              <td>6,0 mm²</td>
+              <td>36 A</td>
+              <td>25 A</td>
+              <td>Chuveiros/torneiras de potência moderada ou ramais dedicados</td>
+            </tr>
+            <tr>
+              <td>10,0 mm²</td>
+              <td>50 A</td>
+              <td>40 A</td>
+              <td>Alimentação de subquadros ou cargas maiores (conferir projeto)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="painel">
+      <h2>Boas Práticas na Montagem e Manutenção</h2>
+      <ul>
+        <li><strong>Identificação de condutores:</strong> mantenha padrão claro e visível para fases, neutro e proteção (PE/terra) conforme o projeto e a NBR 5410.</li>
+        <li><strong>Proteção diferencial (DR) e DPS:</strong> avalie obrigatoriedade e aplicação de IDR (30 mA para proteção de pessoas) e DPS conforme o tipo de instalação e exposição a surtos.</li>
+        <li><strong>Aperto e conexão:</strong> confira torque/aperto em bornes, barramentos e disjuntores — conexão frouxa gera aquecimento localizado e risco de falha.</li>
+        <li><strong>Separação e organização no QDC:</strong> identifique todos os disjuntores com etiquetas legíveis e evite emendas soltas dentro do quadro.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer id="rodape-principal" class="rodape"></footer>
+
+  <script src="menu.js"></script>
+</body>
+</html>

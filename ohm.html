@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calculadora gratuita de Lei de Ohm e Potência: descubra tensão (V), corrente (A), resistência (Ω) ou potência (W) a partir de dois valores.">
+  <title>Lei de Ohm e Potência — Manual do Eletricista</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f6f8;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+    }
+
+    /* Topo / Navegação */
+    .topo {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-bottom: 3px solid #f59e0b;
+      padding: 14px 16px;
+    }
+
+    .topo-conteudo {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .marca {
+      text-decoration: none;
+      color: #f59e0b;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .marca span {
+      color: #ffffff;
+    }
+
+    .menu-sistema {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .menu-sistema a {
+      text-decoration: none;
+      color: #e2e8f0;
+      padding: 7px 12px;
+      border-radius: 5px;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    .menu-sistema a.ativo,
+    .menu-sistema a:hover {
+      background-color: #f59e0b;
+      color: #0f172a;
+    }
+
+    /* Conteúdo principal */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    .painel {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .painel h1 {
+      margin: 0 0 6px 0;
+      font-size: 1.45rem;
+      color: #0f172a;
+    }
+
+    .painel p {
+      margin: 0 0 12px 0;
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    .grid-campos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .campo label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+      color: #1e293b;
+    }
+
+    .campo input {
+      width: 100%;
+      padding: 9px;
+      border: 1px solid #94a3b8;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    .acoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn-calcular {
+      background-color: #f59e0b;
+      color: #0f172a;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-limpar {
+      background-color: #e2e8f0;
+      color: #1e293b;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .resultado {
+      margin-top: 16px;
+      padding: 14px;
+      background-color: #f8fafc;
+      border-left: 4px solid #f59e0b;
+      border-radius: 4px;
+      display: none;
+    }
+
+    .resultado h2 {
+      margin: 0 0 8px 0;
+      font-size: 1.05rem;
+      color: #0f172a;
+    }
+
+    .resultado p {
+      margin: 4px 0;
+      font-size: 0.95rem;
+      color: #1e293b;
+    }
+
+    .erro {
+      margin-top: 12px;
+      color: #b91c1c;
+      font-weight: bold;
+      font-size: 0.92rem;
+    }
+
+    .aviso-seguranca {
+      background-color: #fef3c7;
+      border: 1px solid #f59e0b;
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: #78350f;
+      font-size: 0.88rem;
+      margin-top: 18px;
+    }
+
+    /* Rodapé */
+    .rodape {
+      background-color: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 18px 16px;
+      font-size: 0.88rem;
+      margin-top: 24px;
+    }
+
+    .rodape p {
+      margin: 4px 0;
+    }
+
+    .rodape a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topo">
+    <div class="topo-conteudo">
+      <a href="index.html" class="marca">Manual do <span>Eletricista</span></a>
+      <div id="menu-principal"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="painel">
+      <h1>Calculadora — Lei de Ohm e Potência</h1>
+      <p>Preencha <strong>exatamente 2 valores</strong> e clique em Calcular para descobrir os outros dois.</p>
+
+      <div class="grid-campos">
+        <div class="campo">
+          <label for="ohm-v">Tensão — V (Volts)</label>
+          <input type="number" id="ohm-v" step="any" placeholder="Ex: 220">
+        </div>
+
+        <div class="campo">
+          <label for="ohm-i">Corrente — I (Ampères)</label>
+          <input type="number" id="ohm-i" step="any" placeholder="Ex: 10">
+        </div>
+
+        <div class="campo">
+          <label for="ohm-r">Resistência — R (Ohms Ω)</label>
+          <input type="number" id="ohm-r" step="any" placeholder="Ex: 22">
+        </div>
+
+        <div class="campo">
+          <label for="ohm-p">Potência — P (Watts)</label>
+          <input type="number" id="ohm-p" step="any" placeholder="Ex: 2200">
+        </div>
+      </div>
+
+      <div class="acoes">
+        <button type="button" class="btn-calcular" onclick="calcularOhm()">Calcular</button>
+        <button type="button" class="btn-limpar" onclick="limparOhm()">Limpar</button>
+      </div>
+
+      <div id="ohm-erro" class="erro"></div>
+
+      <div id="ohm-resultado" class="resultado">
+        <h2>Resultados:</h2>
+        <p id="res-v"></p>
+        <p id="res-i"></p>
+        <p id="res-r"></p>
+        <p id="res-p"></p>
+        <p id="res-formula" style="margin-top: 10px; color: #475569; font-size: 0.88rem;"></p>
+      </div>
+
+      <div class="aviso-seguranca">
+        <strong>Atenção:</strong> os valores calculados são de referência teórica/prática para apoio. Em instalações elétricas, considere fator de potência, queda de tensão, normas <strong>NBR 5410</strong> e <strong>NR-10</strong> e execute qualquer intervenção com segurança.
+      </div>
+    </section>
+  </main>
+
+  <footer id="rodape-principal" class="rodape"></footer>
+
+  <script src="menu.js"></script>
+  <script>
+    function lerNumero(id) {
+      const texto = document.getElementById(id).value.trim();
+      if (texto === '') return null;
+      const numero = parseFloat(texto);
+      return isNaN(numero) ? null : numero;
+    }
+
+    function calcularOhm() {
+      const erroEl = document.getElementById('ohm-erro');
+      const resBox = document.getElementById('ohm-resultado');
+
+      erroEl.textContent = '';
+      resBox.style.display = 'none';
+
+      let V = lerNumero('ohm-v');
+      let I = lerNumero('ohm-i');
+      let R = lerNumero('ohm-r');
+      let P = lerNumero('ohm-p');
+
+      const preenchidos = [V, I, R, P].filter(function (val) {
+        return val !== null;
+      }).length;
+
+      if (preenchidos !== 2) {
+        erroEl.textContent = 'Preencha exatamente 2 campos para calcular.';
+        return;
+      }
+
+      if ((V !== null && V <= 0) || (I !== null && I <= 0) || (R !== null && R <= 0) || (P !== null && P <= 0)) {
+        erroEl.textContent = 'Informe apenas valores maiores que zero.';
+        return;
+      }
+
+      let formulaUsada = '';
+
+      if (V !== null && I !== null) {
+        R = V / I;
+        P = V * I;
+        formulaUsada = 'R = V / I  |  P = V × I';
+      } else if (V !== null && R !== null) {
+        I = V / R;
+        P = (V * V) / R;
+        formulaUsada = 'I = V / R  |  P = V² / R';
+      } else if (V !== null && P !== null) {
+        I = P / V;
+        R = (V * V) / P;
+        formulaUsada = 'I = P / V  |  R = V² / P';
+      } else if (I !== null && R !== null) {
+        V = I * R;
+        P = I * I * R;
+        formulaUsada = 'V = I × R  |  P = I² × R';
+      } else if (I !== null && P !== null) {
+        V = P / I;
+        R = P / (I * I);
+        formulaUsada = 'V = P / I  |  R = P / I²';
+      } else if (R !== null && P !== null) {
+        V = Math.sqrt(P * R);
+        I = Math.sqrt(P / R);
+        formulaUsada = 'V = √(P × R)  |  I = √(P / R)';
+      }
+
+      document.getElementById('res-v').innerHTML = '<strong>Tensão (V):</strong> ' + V.toFixed(2) + ' V';
+      document.getElementById('res-i').innerHTML = '<strong>Corrente (I):</strong> ' + I.toFixed(2) + ' A';
+      document.getElementById('res-r').innerHTML = '<strong>Resistência (R):</strong> ' + R.toFixed(2) + ' Ω';
+      document.getElementById('res-p').innerHTML = '<strong>Potência (P):</strong> ' + P.toFixed(2) + ' W';
+      document.getElementById('res-formula').textContent = 'Fórmulas aplicadas: ' + formulaUsada;
+
+      resBox.style.display = 'block';
+    }
+
+    function limparOhm() {
+      document.getElementById('ohm-v').value = '';
+      document.getElementById('ohm-i').value = '';
+      document.getElementById('ohm-r').value = '';
+      document.getElementById('ohm-p').value = '';
+      document.getElementById('ohm-erro').textContent = '';
+      document.getElementById('ohm-resultado').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>

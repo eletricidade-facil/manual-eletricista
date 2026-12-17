@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ferramenta gratuita para organizar circuitos de um Quadro de Distribuição (QDC), somar potências e estimar correntes.">
+  <title>Montagem de Quadro (QDC) — Manual do Eletricista</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f6f8;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+    }
+
+    /* Topo / Navegação */
+    .topo {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-bottom: 3px solid #f59e0b;
+      padding: 14px 16px;
+    }
+
+    .topo-conteudo {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .marca {
+      text-decoration: none;
+      color: #f59e0b;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .marca span {
+      color: #ffffff;
+    }
+
+    .menu-sistema {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .menu-sistema a {
+      text-decoration: none;
+      color: #e2e8f0;
+      padding: 7px 12px;
+      border-radius: 5px;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    .menu-sistema a.ativo,
+    .menu-sistema a:hover {
+      background-color: #f59e0b;
+      color: #0f172a;
+    }
+
+    /* Conteúdo principal */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    .titulo-pagina {
+      margin: 0 0 6px 0;
+      font-size: 1.45rem;
+      color: #0f172a;
+    }
+
+    .subtitulo-pagina {
+      margin: 0 0 16px 0;
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    .painel {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .painel h2 {
+      margin-top: 0;
+      font-size: 1.1rem;
+      color: #0f172a;
+    }
+
+    .grid-campos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .campo label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+      color: #1e293b;
+    }
+
+    .campo input,
+    .campo select {
+      width: 100%;
+      padding: 9px;
+      border: 1px solid #94a3b8;
+      border-radius: 5px;
+      font-size: 0.95rem;
+      background-color: #ffffff;
+    }
+
+    .acoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-add {
+      background-color: #f59e0b;
+      color: #0f172a;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-limpar-tudo {
+      background-color: #e2e8f0;
+      color: #1e293b;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .erro {
+      margin-top: 10px;
+      color: #b91c1c;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .tabela-responsiva {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.92rem;
+    }
+
+    th,
+    td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #1e293b;
+      color: #ffffff;
+    }
+
+    .btn-remover {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      padding: 4px 9px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .totais {
+      margin-top: 14px;
+      padding: 12px;
+      background-color: #f8fafc;
+      border-left: 4px solid #f59e0b;
+      font-size: 0.95rem;
+    }
+
+    /* Rodapé */
+    .rodape {
+      background-color: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 18px 16px;
+      font-size: 0.88rem;
+      margin-top: 24px;
+    }
+
+    .rodape p {
+      margin: 4px 0;
+    }
+
+    .rodape a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topo">
+    <div class="topo-conteudo">
+      <a href="index.html" class="marca">Manual do <span>Eletricista</span></a>
+      <div id="menu-principal"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="titulo-pagina">Montagem de Quadro de Distribuição (QDC)</h1>
+    <p class="subtitulo-pagina">Organize os circuitos do quadro, some as potências e acompanhe as correntes.</p>
+
+    <section class="painel">
+      <h2>Adicionar Circuito ao Quadro</h2>
+
+      <div class="grid-campos">
+        <div class="campo">
+          <label for="qdc-nome">Descrição / Circuito</label>
+          <input type="text" id="qdc-nome" placeholder="Ex: Tomadas Cozinha">
+        </div>
+        <div class="campo">
+          <label for="qdc-tipo">Tipo</label>
+          <select id="qdc-tipo">
+            <option value="Iluminação">Iluminação</option>
+            <option value="TUG">Tomada de Uso Geral (TUG)</option>
+            <option value="TUE">Tomada de Uso Específico (TUE)</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="qdc-v">Tensão (V)</label>
+          <select id="qdc-v">
+            <option value="127">127 V</option>
+            <option value="220" selected>220 V</option>
+            <option value="380">380 V</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="qdc-p">Potência (W)</label>
+          <input type="number" id="qdc-p" step="any" placeholder="Ex: 2400">
+        </div>
+      </div>
+
+      <div class="acoes">
+        <button type="button" class="btn-add" onclick="adicionarCircuitoQdc()">Adicionar Circuito</button>
+        <button type="button" class="btn-limpar-tudo" onclick="limparQuadroQdc()">Limpar Quadro</button>
+      </div>
+      <div id="qdc-erro" class="erro"></div>
+    </section>
+
+    <section class="painel">
+      <h2>Circuitos Cadastrados</h2>
+      <div class="tabela-responsiva">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Circuito</th>
+              <th>Tipo</th>
+              <th>Tensão</th>
+              <th>Potência (W)</th>
+              <th>Corrente Aprox. (FP=1)</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="qdc-corpo-tabela"></tbody>
+        </table>
+      </div>
+
+      <div class="totais" id="qdc-totais"></div>
+    </section>
+  </main>
+
+  <footer id="rodape-principal" class="rodape"></footer>
+
+  <script src="menu.js"></script>
+  <script>
+    const CHAVE_STORAGE = 'qdc_circuitos_manual_eletricista';
+    let circuitosQdc = [];
+
+    function escaparTexto(texto) {
+      return String(texto)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function carregarCircuitos() {
+      try {
+        const salvo = localStorage.getItem(CHAVE_STORAGE);
+        if (salvo) {
+          circuitosQdc = JSON.parse(salvo);
+        }
+      } catch (e) {
+        circuitosQdc = [];
+      }
+      renderizarQuadro();
+    }
+
+    function salvarCircuitos() {
+      try {
+        localStorage.setItem(CHAVE_STORAGE, JSON.stringify(circuitosQdc));
+      } catch (e) {
+        // Ignora erro de armazenamento local caso bloqueado
+      }
+    }
+
+    function adicionarCircuitoQdc() {
+      const erroEl = document.getElementById('qdc-erro');
+      erroEl.textContent = '';
+
+      const nome = document.getElementById('qdc-nome').value.trim();
+      const tipo = document.getElementById('qdc-tipo').value;
+      const tensao = parseFloat(document.getElementById('qdc-v').value);
+      const potencia = parseFloat(document.getElementById('qdc-p').value);
+
+      if (!nome) {
+        erroEl.textContent = 'Informe uma descrição para o circuito.';
+        return;
+      }
+      if (isNaN(potencia) || potencia <= 0) {
+        erroEl.textContent = 'Informe uma potência maior que zero.';
+        return;
+      }
+
+      circuitosQdc.push({
+        nome: nome,
+        tipo: tipo,
+        tensao: tensao,
+        potencia: potencia
+      });
+
+      salvarCircuitos();
+      renderizarQuadro();
+
+      document.getElementById('qdc-nome').value = '';
+      document.getElementById('qdc-p').value = '';
+    }
+
+    function removerCircuito(indice) {
+      circuitosQdc.splice(indice, 1);
+      salvarCircuitos();
+      renderizarQuadro();
+    }
+
+    function limparQuadroQdc() {
+      circuitosQdc = [];
+      salvarCircuitos();
+      renderizarQuadro();
+    }
+
+    function renderizarQuadro() {
+      const tbody = document.getElementById('qdc-corpo-tabela');
+      const totaisEl = document.getElementById('qdc-totais');
+      tbody.innerHTML = '';
+
+      let totalPotencia = 0;
+
+      if (circuitosQdc.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7">Nenhum circuito adicionado ainda.</td></tr>';
+        totaisEl.innerHTML = '<strong>Total de circuitos:</strong> 0 &nbsp;|&nbsp; <strong>Potência instalada somada:</strong> 0 W';
+        return;
+      }
+
+      circuitosQdc.forEach(function (item, idx) {
+        const corrente = item.potencia / item.tensao;
+        totalPotencia += item.potencia;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td>C' + (idx + 1) + '</td>' +
+          '<td>' + escaparTexto(item.nome) + '</td>' +
+          '<td>' + escaparTexto(item.tipo) + '</td>' +
+          '<td>' + item.tensao + ' V</td>' +
+          '<td>' + item.potencia.toFixed(0) + ' W</td>' +
+          '<td>' + corrente.toFixed(2) + ' A</td>' +
+          '<td><button type="button" class="btn-remover" onclick="removerCircuito(' + idx + ')">Remover</button></td>';
+        tbody.appendChild(tr);
+      });
+
+      totaisEl.innerHTML =
+        '<strong>Total de circuitos:</strong> ' + circuitosQdc.length +
+        ' &nbsp;|&nbsp; <strong>Potência instalada somada:</strong> ' + totalPotencia.toFixed(0) + ' W' +
+        ' <span style="color:#475569; font-size:0.86rem;">(Para disjuntor geral e demanda, aplique fatores da NBR 5410 e análise da instalação).</span>';
+    }
+
+    carregarCircuitos();
+  </script>
+</body>
+</html>
