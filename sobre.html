@@ -13,6 +13,41 @@
       margin: 0;
       padding: 0;
     }
+
+    /* Topo e menu iguais ao padrão do site */
+    header#menu-principal {
+      background-color: #0f172a;
+      border-bottom: 2px solid #f59e0b;
+      padding: 12px 16px;
+    }
+    .menu-sistema {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px 18px;
+    }
+    .menu-sistema a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .menu-sistema a:hover {
+      color: #0f172a;
+      background-color: #f59e0b;
+    }
+    .menu-sistema a.ativo {
+      color: #0f172a;
+      background-color: #fbbf24;
+      font-weight: 600;
+    }
+
     main {
       max-width: 800px;
       margin: 32px auto;
@@ -37,7 +72,9 @@
       margin-top: 40px;
       padding: 24px 16px;
       text-align: center;
-      border-top: 1px solid #e2e8f0;
+      background-color: #0f172a;
+      color: #e2e8f0;
+      border-top: 2px solid #f59e0b;
     }
   </style>
 </head>
@@ -48,7 +85,7 @@
   <main>
     <h1>Quem Somos</h1>
     <p>
-      O <strong>Elétricidade Fácil</strong> é um projeto independente criado para facilitar o dia a dia de eletricistas, técnicos e estudantes, reunindo calculadoras práticas (Lei de Ohm, dimensionamento de circuitos e cabos, quadro de distribuição) e consultas técnicas rápidas em um só lugar.
+      O <strong>Eletricidade Fácil</strong> é um projeto independente criado para facilitar o dia a dia de eletricistas, técnicos e estudantes, reunindo calculadoras práticas (Lei de Ohm, dimensionamento de circuitos e cabos, quadro de distribuição) e consultas técnicas rápidas em um só lugar.
     </p>
     <p>
       O objetivo é oferecer uma ferramenta leve, direta e acessível tanto no computador quanto no celular, diretamente no campo ou na bancada.
@@ -66,6 +103,6 @@
 
   <footer id="rodape-principal" class="rodape"></footer>
 
- <script src="menu.js?v=2"></script>
+  <script src="menu.js?v=2"></script>
 </body>
 </html>
