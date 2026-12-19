@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Entenda de forma simples o que é eletricidade, tensão, corrente, resistência e potência, com links para ferramentas de medição e segurança.">
+  <title>O que é Eletricidade — Eletricidade Fácil</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f6f8;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+      line-height: 1.65;
+    }
+
+    /* Topo / Navegação padrão */
+    .topo {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-bottom: 3px solid #f59e0b;
+      padding: 14px 16px;
+    }
+
+    .topo-conteudo {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .marca {
+      text-decoration: none;
+      color: #f59e0b;
+      font-size: 1.25rem;
+      font-weight: bold;
+    }
+
+    .marca span {
+      color: #ffffff;
+    }
+
+    .menu-sistema {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .menu-sistema a {
+      text-decoration: none;
+      color: #e2e8f0;
+      padding: 7px 12px;
+      border-radius: 5px;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    .menu-sistema a.ativo,
+    .menu-sistema a:hover {
+      background-color: #f59e0b;
+      color: #0f172a;
+    }
+
+    /* Conteúdo principal */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    .artigo {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 26px;
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.7rem;
+      color: #0f172a;
+    }
+
+    .subtitulo {
+      margin: 0 0 18px 0;
+      color: #64748b;
+      font-size: 0.96rem;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 14px;
+    }
+
+    h2 {
+      font-size: 1.22rem;
+      color: #0f172a;
+      margin: 26px 0 10px 0;
+      border-left: 4px solid #f59e0b;
+      padding-left: 10px;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+      font-size: 0.97rem;
+      color: #334155;
+    }
+
+    /* Links contextuais para ferramentas/afiliados */
+    .link-ferramenta {
+      color: #b45309;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    .link-ferramenta:hover {
+      color: #92400e;
+    }
+
+    .aviso-afiliado {
+      background-color: #e0f2fe;
+      border: 1px solid #38bdf8;
+      border-left: 4px solid #0284c7;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      color: #0c4a6e;
+      margin: 0 0 20px 0;
+    }
+
+    /* Tabela resumo das grandezas */
+    .tabela-wrap {
+      overflow-x: auto;
+      margin: 16px 0 20px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 9px 12px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #0f172a;
+      color: #ffffff;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #f8fafc;
+    }
+
+    /* Caixa de dica / ferramenta relacionada */
+    .dica-pratica {
+      background-color: #f1f5f9;
+      border-left: 4px solid #0f172a;
+      border-radius: 4px;
+      padding: 12px 14px;
+      margin: 14px 0 18px 0;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+
+    .aviso-seguranca {
+      background-color: #fef3c7;
+      border: 1px solid #f59e0b;
+      border-radius: 6px;
+      padding: 14px 16px;
+      color: #78350f;
+      font-size: 0.92rem;
+      margin-top: 24px;
+    }
+
+    /* Rodapé padrão */
+    .rodape {
+      background-color: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 18px 16px;
+      font-size: 0.88rem;
+      margin-top: 24px;
+    }
+
+    .rodape p {
+      margin: 4px 0;
+      color: #94a3b8;
+    }
+
+    .rodape a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topo">
+    <div class="topo-conteudo">
+      <a href="index.html" class="marca" style="display: inline-flex; align-items: center; gap: 6px;">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"></path>
+        </svg>
+        Eletricidade <span>Fácil</span>
+      </a>
+      <div id="menu-principal"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="artigo">
+      <h1>O que é Eletricidade? (Guia Prático)</h1>
+      <p class="subtitulo">Conceitos essenciais explicados de forma simples para quem está começando ou quer revisar a base técnica.</p>
+
+      <div class="aviso-afiliado">
+        <strong>Nota de transparência:</strong> ao longo do texto existem links contextuais para ferramentas úteis. Alguns deles podem ser links de afiliado (sem nenhum custo extra para você).
+      </div>
+
+      <p>
+        A <strong>eletricidade</strong> é o fenômeno físico ligado ao movimento de cargas elétricas (elétrons) através de um material condutor, como o cobre dos fios residenciais. Na prática, é essa energia em movimento que acende lâmpadas, gira motores e alimenta chuveiros, tomadas e eletrônicos.
+      </p>
+
+      <h2>1. Tensão, Corrente, Resistência e Potência</h2>
+      <p>
+        Uma analogia clássica é a de uma caixa d'água com um cano:
+      </p>
+      <ul>
+        <li><strong>Tensão (V — Volt):</strong> é a "pressão" que empurra os elétrons pelo fio (ex.: 127 V ou 220 V nas tomadas).</li>
+        <li><strong>Corrente (A — Ampère):</strong> é o "volume de água" passando pelo fio a cada segundo.</li>
+        <li><strong>Resistência (Ω — Ohm):</strong> é a dificuldade que o material oferece à passagem da corrente.</li>
+        <li><strong>Potência (W — Watt):</strong> é a quantidade de trabalho realizado por segundo — quanto maior a potência de um chuveiro ou ar-condicionado, maior tende a ser a corrente no circuito.</li>
+      </ul>
+
+      <div class="tabela-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Grandeza</th>
+              <th>Símbolo</th>
+              <th>Unidade</th>
+              <th>Uso prático no dia a dia</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Tensão</td>
+              <td>V ou U</td>
+              <td>Volt (V)</td>
+              <td>Conferir se a tomada é 127 V ou 220 V</td>
+            </tr>
+            <tr>
+              <td>Corrente</td>
+              <td>I</td>
+              <td>Ampère (A)</td>
+              <td>Dimensionar cabos e disjuntores</td>
+            </tr>
+            <tr>
+              <td>Resistência</td>
+              <td>R</td>
+              <td>Ohm (Ω)</td>
+              <td>Testar continuidade e chuveiros</td>
+            </tr>
+            <tr>
+              <td>Potência</td>
+              <td>P</td>
+              <td>Watt (W)</td>
+              <td>Somar cargas no quadro (QDC)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Quer calcular qualquer uma dessas grandezas na prática? Use a nossa <a href="ohm.html" class="link-ferramenta">Calculadora de Lei de Ohm</a>.
+      </p>
+
+      <h2>2. Como identificar tensão e corrente na prática</h2>
+      <p>
+        Em uma tomada ou quadro elétrico, nunca se confia apenas na cor do fio. Para saber rapidamente se um condutor está energizado (fase) ou não, o básico de bolso é uma <a href="COLE_AQUI_LINK_CHAVE_TESTE" target="_blank" rel="nofollow sponsored noopener" class="link-ferramenta">chave de teste / detector de tensão</a>.
+      </p>
+      <p>
+        Já para medir o valor exato da tensão, testar continuidade ou conferir a corrente de um circuito sem cortar o cabo, a ferramenta ideal é o <a href="COLE_AQUI_LINK_ALICATE_AMPERIMETRO" target="_blank" rel="nofollow sponsored noopener" class="link-ferramenta">alicate amperímetro digital</a>.
+      </p>
+
+      <div class="dica-pratica">
+        <strong>Dica de campo:</strong> ao medir corrente com o alicate amperímetro, abrace apenas <strong>um fio por vez</strong> (fase ou neutro). Se você abraçar os dois juntos, as correntes se anulam e o visor vai marcar zero.
+      </div>
+
+      <h2>3. Condutores, isolantes e conexões</h2>
+      <p>
+        Os <strong>condutores</strong> (como o cobre) deixam a corrente passar com facilidade. Já os <strong>isolantes</strong> (como o PVC que reveste os fios) servem para impedir fugas de corrente e choques elétricos.
+      </p>
+      <p>
+        Na hora de preparar um fio para ligar em tomada ou borne, remover a capa com faca ou estilete costuma machucar os filamentos de cobre — o que aumenta a resistência e gera aquecimento. Por isso, usar um <a href="COLE_AQUI_LINK_ALICATE_DECAPADOR" target="_blank" rel="nofollow sponsored noopener" class="link-ferramenta">alicate decapador de fios</a> garante um acabamento mais limpo e uma conexão mais segura.
+      </p>
+
+      <h2>4. Segurança antes de qualquer serviço</h2>
+      <p>
+        Mesmo a tensão residencial de 127 V pode causar acidentes graves. Sempre desligue o disjuntor antes de mexer no circuito, teste a ausência de tensão e utilize ferramentas apropriadas, como um <a href="COLE_AQUI_LINK_CHAVES_ISOLADAS" target="_blank" rel="nofollow sponsored noopener" class="link-ferramenta">kit de chaves isoladas 1000V</a>.
+      </p>
+
+      <p>
+        Veja a lista completa de equipamentos recomendados na página de <a href="ferramentas-indicadas.html" class="link-ferramenta">Ferramentas Indicadas</a> ou aprenda a estimar cabos e disjuntores em <a href="circuitos.html" class="link-ferramenta">Circuitos e Cabos</a>.
+      </p>
+
+      <div class="aviso-seguranca">
+        <strong>Aviso de segurança:</strong> Este conteúdo tem finalidade educativa e de consulta rápida. Toda instalação ou manutenção elétrica deve ser executada com o circuito desenergizado, EPIs adequados e em conformidade com a <strong>ABNT NBR 5410</strong> e a <strong>NR-10</strong>.
+      </div>
+    </article>
+  </main>
+
+  <footer id="rodape-principal" class="rodape"></footer>
+  <script src="menu.js?v=5"></script>
+
+</body>
+</html>
