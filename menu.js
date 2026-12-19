@@ -14,7 +14,7 @@
     containerRodape.innerHTML = `
       <p><strong>Elétricidade Fácil</strong> — Ferramentas práticas para consulta no dia a dia.</p>
       <p>
-        <a href="index.html" style="color: #f59e0b; text-decoration: none;">Início</a> ·
+        <a href="index.html" style="color: ffed00; text-decoration: none;">Início</a> ·
         <a href="ferramentas-indicadas.html" style="color: #f59e0b; text-decoration: none;">Indicações</a> ·
         <a href="privacidade.html" style="color: #f59e0b; text-decoration: none;">Política de Privacidade</a>
       </p>
