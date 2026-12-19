@@ -3,64 +3,71 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conheça o projeto Eletricidade Fácil, suas calculadoras práticas e o aviso de segurança conforme NBR 5410 e NR-10.">
   <title>Quem Somos — Eletricidade Fácil</title>
   <style>
     * { box-sizing: border-box; }
 
     body {
       font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.6;
-      color: #1e293b;
       background-color: #f4f6f8;
+      color: #1e293b;
       margin: 0;
       padding: 0;
+      line-height: 1.6;
     }
 
-    header#menu-principal {
+    /* Topo / Navegação padrão */
+    .topo {
       background-color: #0f172a;
+      color: #ffffff;
       border-bottom: 3px solid #f59e0b;
       padding: 14px 16px;
+    }
+
+    .topo-conteudo {
+      max-width: 1000px;
+      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px 20px;
+      gap: 12px;
     }
 
-    .ef-marca-topo {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: #f59e0b;
+    .marca {
       text-decoration: none;
-      font-size: 1.2rem;
+      color: #f59e0b;
+      font-size: 1.25rem;
       font-weight: bold;
     }
-    .ef-marca-topo span {
+
+    .marca span {
       color: #ffffff;
     }
 
     .menu-sistema {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       gap: 8px;
-      margin: 0;
-    }
-    .menu-sistema a {
-      color: #e2e8f0;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: bold;
-      padding: 7px 12px;
-      border-radius: 5px;
-    }
-    .menu-sistema a:hover,
-    .menu-sistema a.ativo {
-      color: #0f172a;
-      background-color: #f59e0b;
     }
 
+    .menu-sistema a {
+      text-decoration: none;
+      color: #e2e8f0;
+      padding: 7px 12px;
+      border-radius: 5px;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    .menu-sistema a.ativo,
+    .menu-sistema a:hover {
+      background-color: #f59e0b;
+      color: #0f172a;
+    }
+
+    /* Conteúdo principal */
     main {
       max-width: 800px;
       margin: 32px auto;
@@ -69,10 +76,12 @@
       border: 1px solid #cbd5e1;
       border-radius: 8px;
     }
+
     h1 {
       margin-top: 0;
       color: #0f172a;
     }
+
     .aviso-normas {
       margin-top: 24px;
       padding: 16px;
@@ -81,25 +90,33 @@
       border-radius: 4px;
       font-size: 0.95rem;
     }
+
+    /* Rodapé padrão */
     .rodape {
-      margin-top: 40px;
-      padding: 24px 16px;
-      text-align: center;
       background-color: #0f172a;
-      color: #e2e8f0;
-      border-top: 2px solid #f59e0b;
+      color: #94a3b8;
+      text-align: center;
+      padding: 18px 16px;
+      font-size: 0.88rem;
+      margin-top: 24px;
+    }
+
+    .rodape p {
+      margin: 4px 0;
+    }
+
+    .rodape a:hover {
+      text-decoration: underline;
     }
   </style>
 </head>
 <body>
 
-  <header id="menu-principal">
-    <a href="index.html" class="ef-marca-topo">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-        <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"></path>
-      </svg>
-      <span>Eletricidade Fácil</span>
-    </a>
+  <header class="topo">
+    <div class="topo-conteudo">
+      <a href="index.html" class="marca">Eletricidade <span>Fácil</span></a>
+      <div id="menu-principal"></div>
+    </div>
   </header>
 
   <main>
@@ -122,7 +139,7 @@
   </main>
 
   <footer id="rodape-principal" class="rodape"></footer>
-
   <script src="menu.js?v=5"></script>
+
 </body>
 </html>
