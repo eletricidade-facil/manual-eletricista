@@ -21,9 +21,13 @@
       <p>
     
        <a href="sobre.html" style="color: #f59e0b; text-decoration: none;">Quem Somos</a> ·
-       <a href="https://www.instagram.com/manoeljs53/" target="_blank" rel="noopener">Instagram</a>
-       <a href="https://www.facebook.com/share/1HeyAJpivz/" target="_blank" rel="noopener">Facebook</a>
-       <a href="https://www.youtube.com/@manoeljoaquim6394" target="_blank" rel="noopener">YouTube</a>
+       
+      <a href="https://www.instagram.com/manoeljs53/" target="_blank" rel="noopener" class="link-rede instagram"> .
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+    <span>Instagram</span>
+      </a>
+       <a href="https://www.facebook.com/share/1HeyAJpivz/" target="_blank" rel="noopener">Facebook</a> .
+       <a href="https://www.youtube.com/@manoeljoaquim6394" target="_blank" rel="noopener">YouTube</a> .
        <a href="https://wa.me/558193966218" target="_blank" rel="noopener">WhatsApp</a>
       </p>
        
