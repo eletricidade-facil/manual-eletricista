@@ -117,18 +117,8 @@
 
   const caminhoAtual = window.location.pathname.split('/').pop() || 'index.html';
 
-  const topoInner = document.createElement('div');
-  topoInner.className = 'ef-topo-inner';
-
-  const marca = document.createElement('a');
-  marca.href = 'index.html';
-  marca.className = 'ef-marca-topo';
-  marca.innerHTML = `
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-      <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"></path>
-    </svg>
-    <span>${nomeSite}</span>
-  `;
+  // Evita duplicar o menu se o script rodar mais de uma vez
+  if (destino.querySelector('.menu-sistema')) return;
 
   const nav = document.createElement('nav');
   nav.className = 'menu-sistema';
@@ -143,7 +133,26 @@
     nav.appendChild(link);
   });
 
-  topoInner.appendChild(marca);
-  topoInner.appendChild(nav);
-  destino.appendChild(topoInner);
+  // Só injeta a marca no topo se a página ainda não tiver uma marca ou título no header
+  const jaTemMarca = destino.querySelector('h1, h2, .marca, .logo, .ef-marca-topo');
+  if (!jaTemMarca && destino.children.length === 0) {
+    const topoInner = document.createElement('div');
+    topoInner.className = 'ef-topo-inner';
+
+    const marca = document.createElement('a');
+    marca.href = 'index.html';
+    marca.className = 'ef-marca-topo';
+    marca.innerHTML = `
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+        <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"></path>
+      </svg>
+      <span>${nomeSite}</span>
+    `;
+
+    topoInner.appendChild(marca);
+    topoInner.appendChild(nav);
+    destino.appendChild(topoInner);
+  } else {
+    destino.appendChild(nav);
+  }
 })();
