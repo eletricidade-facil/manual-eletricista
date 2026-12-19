@@ -14,14 +14,15 @@
       padding: 0;
     }
 
-    /* Topo e menu iguais ao padrão do site */
     header#menu-principal {
       background-color: #0f172a;
       border-bottom: 2px solid #f59e0b;
       padding: 12px 16px;
+      text-align: center;
     }
     .menu-sistema {
-      margin: 0;
+      max-width: 960px;
+      margin: 10px auto 0;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
@@ -79,7 +80,14 @@
 </head>
 <body>
 
-  <header id="menu-principal"></header>
+  <header id="menu-principal">
+    <a href="index.html" class="ef-marca-topo">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+        <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"></path>
+      </svg>
+      <span>Eletricidade Fácil</span>
+    </a>
+  </header>
 
   <main>
     <h1>Quem Somos</h1>
@@ -102,6 +110,6 @@
 
   <footer id="rodape-principal" class="rodape"></footer>
 
-  <script src="menu.js?v=3"></script>
+  <script src="menu.js?v=4"></script>
 </body>
 </html>
