@@ -1,4 +1,6 @@
 (function () {
+  const nomeSite = 'Eletricidade Fácil';
+
   const itensMenu = [
     { arquivo: 'index.html', titulo: 'Início' },
     { arquivo: 'ohm.html', titulo: 'Lei de Ohm' },
@@ -8,11 +10,33 @@
     { arquivo: 'ferramentas-indicadas.html', titulo: 'Indicações' }
   ];
 
-  // Injeta o estilo do rodapé e das redes sociais uma única vez
+  // Injeta o estilo do topo, menu e rodapé uma única vez
   if (!document.getElementById('estilo-rodape-ef')) {
     const style = document.createElement('style');
     style.id = 'estilo-rodape-ef';
     style.textContent = `
+      .ef-topo-inner {
+        max-width: 960px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px 20px;
+      }
+      .ef-marca-topo {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #f59e0b;
+        text-decoration: none;
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+      }
+      .ef-marca-topo:hover {
+        color: #fbbf24;
+      }
       .ef-redes-sociais {
         display: flex;
         flex-wrap: wrap;
@@ -47,7 +71,7 @@
   const containerRodape = document.getElementById('rodape-principal');
   if (containerRodape) {
     containerRodape.innerHTML = `
-      <p><strong>Eletricidade Fácil</strong> — Ferramentas práticas para consulta no dia a dia.</p>
+      <p><strong>${nomeSite}</strong> — Ferramentas práticas para consulta no dia a dia.</p>
       <p>
         <a href="index.html" style="color: #f59e0b; text-decoration: none;">Início</a> ·
         <a href="ferramentas-indicadas.html" style="color: #f59e0b; text-decoration: none;">Indicações</a> ·
@@ -93,6 +117,19 @@
 
   const caminhoAtual = window.location.pathname.split('/').pop() || 'index.html';
 
+  const topoInner = document.createElement('div');
+  topoInner.className = 'ef-topo-inner';
+
+  const marca = document.createElement('a');
+  marca.href = 'index.html';
+  marca.className = 'ef-marca-topo';
+  marca.innerHTML = `
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+      <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"></path>
+    </svg>
+    <span>${nomeSite}</span>
+  `;
+
   const nav = document.createElement('nav');
   nav.className = 'menu-sistema';
 
@@ -106,5 +143,7 @@
     nav.appendChild(link);
   });
 
-  destino.appendChild(nav);
+  topoInner.appendChild(marca);
+  topoInner.appendChild(nav);
+  destino.appendChild(topoInner);
 })();
