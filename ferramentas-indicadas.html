@@ -1,137 +1,278 @@
-(function () {
-  const nomeSite = 'Eletricidade Fácil';
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ferramentas e materiais elétricos indicados para o dia a dia, com links para compra segura.">
+  <title>Ferramentas Indicadas — Elétricidade Fácil</title>
+  <style>
+    * { box-sizing: border-box; }
 
-  const itensMenu = [
-    { arquivo: 'index.html', titulo: 'Início' },
-    { arquivo: 'ohm.html', titulo: 'Lei de Ohm' },
-    { arquivo: 'circuitos.html', titulo: 'Circuitos e Cabos' },
-    { arquivo: 'quadro.html', titulo: 'Quadro (QDC)' },
-    { arquivo: 'consulta.html', titulo: 'Consulta Técnica' },
-    { arquivo: 'ferramentas-indicadas.html', titulo: 'Indicações' }
-  ];
-
-  // Injeta o estilo do topo, menu e rodapé uma única vez
-  if (!document.getElementById('estilo-rodape-ef')) {
-    const style = document.createElement('style');
-    style.id = 'estilo-rodape-ef';
-    style.textContent = `
-      .ef-topo-inner {
-        max-width: 960px;
-        margin: 0 auto;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px 20px;
-      }
-      .ef-marca-topo {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        color: #f59e0b;
-        text-decoration: none;
-        font-size: 1.15rem;
-        font-weight: 700;
-        letter-spacing: 0.2px;
-      }
-      .ef-marca-topo:hover {
-        color: #fbbf24;
-      }
-      .ef-redes-sociais {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        align-items: center;
-        gap: 14px;
-        margin-top: 8px;
-      }
-      .ef-link-rede {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        color: #f59e0b;
-        text-decoration: none;
-        font-size: 0.95rem;
-        font-weight: 500;
-        transition: color 0.2s ease, transform 0.2s ease;
-      }
-      .ef-link-rede:hover {
-        color: #fbbf24;
-        text-decoration: none;
-        transform: translateY(-1px);
-      }
-      .ef-link-rede svg {
-        flex-shrink: 0;
-      }
-    `;
-    document.head.appendChild(style);
-  }
-
-  // Monta o rodapé padrão em todas as páginas
-  const containerRodape = document.getElementById('rodape-principal');
-  if (containerRodape) {
-    containerRodape.innerHTML = `
-      <p><strong>${nomeSite}</strong> — Ferramentas práticas para consulta no dia a dia.</p>
-      <p>
-        <a href="index.html" style="color: #f59e0b; text-decoration: none;">Início</a> ·
-        <a href="ferramentas-indicadas.html" style="color: #f59e0b; text-decoration: none;">Indicações</a> ·
-        <a href="privacidade.html" style="color: #f59e0b; text-decoration: none;">Política de Privacidade</a>
-      </p>
-      <p>
-        <a href="sobre.html" style="color: #f59e0b; text-decoration: none;">Quem Somos</a>
-      </p>
-      <div class="ef-redes-sociais">
-        <a href="https://www.instagram.com/manoeljs53/" target="_blank" rel="noopener" class="ef-link-rede">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-          </svg>
-          <span>Instagram</span>
-        </a>
-        <a href="https://www.facebook.com/share/1HeyAJpivz/" target="_blank" rel="noopener" class="ef-link-rede">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-          </svg>
-          <span>Facebook</span>
-        </a>
-        <a href="https://www.youtube.com/@manoeljoaquim6394" target="_blank" rel="noopener" class="ef-link-rede">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path>
-          </svg>
-          <span>YouTube</span>
-        </a>
-        <a href="https://wa.me/558193966218" target="_blank" rel="noopener" class="ef-link-rede">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"></path>
-          </svg>
-          <span>WhatsApp</span>
-        </a>
-      </div>
-      <p style="font-size: 0.8rem; color: #94a3b8;">Cálculos e consultas têm caráter orientativo; valide sempre a segurança e as normas NBR 5410 / NR-10.</p>
-    `;
-  }
-
-  // Monta apenas o menu de links (sem duplicar o nome do site nas outras páginas)
-  const destino = document.getElementById('menu-principal');
-  if (!destino) return;
-
-  if (destino.querySelector('.menu-sistema')) return;
-
-  const caminhoAtual = window.location.pathname.split('/').pop() || 'index.html';
-
-  const nav = document.createElement('nav');
-  nav.className = 'menu-sistema';
-
-  itensMenu.forEach(function (item) {
-    const link = document.createElement('a');
-    link.href = item.arquivo;
-    link.textContent = item.titulo;
-    if (caminhoAtual === item.arquivo) {
-      link.className = 'ativo';
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f6f8;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
     }
-    nav.appendChild(link);
-  });
 
-  destino.appendChild(nav);
-})();
+    /* Topo / Navegação */
+    .topo {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-bottom: 3px solid #f59e0b;
+      padding: 14px 16px;
+    }
+
+    .topo-conteudo {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .marca {
+      text-decoration: none;
+      color: #f59e0b;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .marca span { color: #ffffff; }
+
+    .menu-sistema {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .menu-sistema a {
+      text-decoration: none;
+      color: #e2e8f0;
+      padding: 7px 12px;
+      border-radius: 5px;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    .menu-sistema a.ativo,
+    .menu-sistema a:hover {
+      background-color: #f59e0b;
+      color: #0f172a;
+    }
+
+    /* Conteúdo principal */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 22px 16px;
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.55rem;
+      color: #0f172a;
+    }
+
+    .subtitulo {
+      margin: 0 0 16px 0;
+      color: #475569;
+      font-size: 0.96rem;
+    }
+
+    /* Aviso de transparência (Afiliados) */
+    .aviso-afiliado {
+      background-color: #e0f2fe;
+      border: 1px solid #38bdf8;
+      border-left: 4px solid #0284c7;
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: #0c4a6e;
+      margin-bottom: 22px;
+    }
+
+    /* Grade de produtos */
+    .grade-produtos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .card-produto {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .etiqueta {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: bold;
+      background-color: #f1f5f9;
+      color: #334155;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .card-produto h2 {
+      margin: 0 0 6px 0;
+      font-size: 1.08rem;
+      color: #0f172a;
+    }
+
+    .card-produto p {
+      margin: 0 0 14px 0;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    .btn-comprar {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 0.92rem;
+    }
+
+    .btn-ml {
+      background-color: #ffe600;
+      color: #1e293b;
+      border: 1px solid #e5cf00;
+    }
+
+    .btn-shopee {
+      background-color: #ee4d2d;
+      color: #ffffff;
+    }
+
+    .btn-comprar:hover {
+      opacity: 0.92;
+    }
+
+    /* Atalho para as calculadoras (bom para quem vem da bio) */
+    .bloco-calculadoras {
+      background-color: #1e293b;
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .bloco-calculadoras h3 {
+      margin: 0 0 8px 0;
+      color: #f59e0b;
+    }
+
+    .bloco-calculadoras p {
+      margin: 0 0 14px 0;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    .btn-voltar-calc {
+      display: inline-block;
+      text-decoration: none;
+      background-color: #f59e0b;
+      color: #0f172a;
+      font-weight: bold;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+
+    /* Rodapé */
+    .rodape {
+      background-color: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 18px 16px;
+      font-size: 0.88rem;
+      margin-top: 24px;
+    }
+
+    .rodape p {
+      margin: 4px 0;
+    }
+
+    .rodape a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topo">
+    <div class="topo-conteudo">
+      <a href="index.html" class="marca">Elétricidade <span>Fácil</span></a>
+      <div id="menu-principal"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Ferramentas e Materiais Indicados</h1>
+    <p class="subtitulo">Seleção prática de itens úteis para o dia a dia na elétrica e manutenção.</p>
+
+    <div class="aviso-afiliado">
+      <strong>Aviso de transparência:</strong> alguns links desta página são de afiliado (Mercado Livre e Shopee). Se você comprar por eles, o site pode receber uma pequena comissão, <strong>sem nenhum custo adicional para você</strong>. Preços e disponibilidade podem variar conforme o vendedor.
+    </div>
+
+    <section class="grade-produtos">
+      <article class="card-produto">
+        <div>
+          <span class="etiqueta">Medição</span>
+          <h2>Alicate Amperímetro Digital</h2>
+          <p>Essencial para medir corrente sem interromper o circuito, além de tensão e continuidade em quadros e tomadas.</p>
+        </div>
+        <a href="COLE_AQUI_SEU_LINK_MERCADO_LIVRE" target="_blank" rel="nofollow sponsored noopener" class="btn-comprar btn-ml">
+          Ver oferta no Mercado Livre
+        </a>
+      </article>
+
+      <article class="card-produto">
+        <div>
+          <span class="etiqueta">Acabamento</span>
+          <h2>Alicate Decapador de Fios</h2>
+          <p>Agiliza a remoção da isolação sem machucar os fios de cobre, garantindo conexões mais firmes e seguras.</p>
+        </div>
+        <a href="COLE_AQUI_SEU_LINK_SHOPEE" target="_blank" rel="nofollow sponsored noopener" class="btn-comprar btn-shopee">
+          Ver oferta na Shopee
+        </a>
+      </article>
+
+      <article class="card-produto">
+        <div>
+          <span class="etiqueta">Segurança</span>
+          <h2>Kit Chaves Isoladas 1000V</h2>
+          <p>Chaves fenda e Philips com isolação para trabalhos em quadros de distribuição e bornes elétricos.</p>
+        </div>
+        <a href="COLE_AQUI_SEU_LINK_MERCADO_LIVRE" target="_blank" rel="nofollow sponsored noopener" class="btn-comprar btn-ml">
+          Ver oferta no Mercado Livre
+        </a>
+      </article>
+    </section>
+
+    <section class="bloco-calculadoras">
+      <h3>Veio pelas redes sociais?</h3>
+      <p>Aproveite também as calculadoras gratuitas de Lei de Ohm, Dimensionamento de Circuitos e Montagem de QDC.</p>
+      <a href="index.html" class="btn-voltar-calc">Acessar Calculadoras</a>
+    </section>
+  </main>
+
+  <footer id="rodape-principal" class="rodape"></footer>
+  <script src="menu.js"></script>
+
+</body>
+</html>
