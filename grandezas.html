@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grandezas Elétricas Básicas — Eletricidade Fácil</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8YYJLWMKPB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8YYJLWMKPB');
+  </script>
+
+  <style>
+    :root {
+      --azul: #0284c7;
+      --azul-escuro: #0369a1;
+      --amarelo: #eab308;
+      --fundo: #f8fafc;
+      --card: #ffffff;
+      --texto: #1e293b;
+      --suave: #475569;
+      --borda: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--fundo);
+      color: var(--texto);
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--borda);
+      border-top: 4px solid var(--azul);
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.8rem;
+      color: var(--texto);
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--suave);
+    }
+
+    .trilha {
+      font-size: 0.9rem;
+      color: var(--azul-escuro);
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge {
+      background: #e0f2fe;
+      color: var(--azul-escuro);
+      font-size: 0.85rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .card p {
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+      color: var(--suave);
+    }
+
+    .analogia {
+      background: #f1f5f9;
+      border-left: 3px solid var(--amarelo);
+      padding: 10px 12px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      color: var(--texto);
+    }
+
+    .bloco-info {
+      background: var(--card);
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .bloco-info h2 {
+      margin-top: 0;
+      font-size: 1.3rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid var(--borda);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--texto);
+    }
+
+    .navegacao-guia {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s ease;
+    }
+
+    .btn-secundario {
+      background: #e2e8f0;
+      color: var(--texto);
+    }
+
+    .btn-secundario:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-primario {
+      background: var(--azul);
+      color: #ffffff;
+    }
+
+    .btn-primario:hover {
+      background: var(--azul-escuro);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- O menu.js injeta o cabeçalho e o rodapé automaticamente -->
+  <main class="container">
+
+    <section class="hero">
+      <span class="trilha">Guia Básico • Passo 2 de 5</span>
+      <h1>Grandezas Elétricas Básicas</h1>
+      <p>
+        Para entender como um circuito funciona — e conseguir dimensionar fios, disjuntores e cargas sem errar — o primeiro passo é dominar as quatro grandezas fundamentais da eletricidade: <strong>Tensão</strong>, <strong>Corrente</strong>, <strong>Resistência</strong> e <strong>Potência</strong>.
+      </p>
+    </section>
+
+    <section class="grid-cards">
+      <article class="card">
+        <h2>Tensão Elétrica <span class="badge">Volt (V)</span></h2>
+        <p>É a "força" ou diferença de potencial que empurra os elétrons através do fio. No Brasil, as tensões residenciais mais comuns são <strong>127V</strong> e <strong>220V</strong>.</p>
+        <div class="analogia">
+          <strong>Na prática (analogia da água):</strong> é a pressão da água dentro do cano empurrando o fluxo para sair na torneira.
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Corrente Elétrica <span class="badge">Ampère (A)</span></h2>
+        <p>É a quantidade de elétrons que circula pelo condutor em um determinado tempo. É a corrente que determina a <strong>bitola do cabo</strong> e o <strong>disjuntor</strong> ideal.</p>
+        <div class="analogia">
+          <strong>Na prática (analogia da água):</strong> é o volume de água (litros por segundo) que realmente passa pelo cano.
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Resistência Elétrica <span class="badge">Ohm (Ω)</span></h2>
+        <p>É a oposição que o material oferece à passagem da corrente elétrica. É o que faz um chuveiro ou ferro de passar transformar energia elétrica em calor.</p>
+        <div class="analogia">
+          <strong>Na prática (analogia da água):</strong> é um estreitamento ou registro parcialmente fechado dificultando a passagem da água.
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Potência Elétrica <span class="badge">Watt (W)</span></h2>
+        <p>É a quantidade de energia que um equipamento consome ou entrega por segundo. Quanto maior a potência (ex.: chuveiro de 5500W), maior a corrente exigida do circuito.</p>
+        <div class="analogia">
+          <strong>Fórmula simples:</strong> Potência (W) = Tensão (V) × Corrente (A).
+        </div>
+      </article>
+    </section>
+
+    <section class="bloco-info">
+      <h2>Resumo Rápido para Consulta</h2>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Grandeza</th>
+              <th>Símbolo na Fórmula</th>
+              <th>Unidade</th>
+              <th>Símbolo da Unidade</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Tensão</td>
+              <td><strong>V</strong> (ou U)</td>
+              <td>Volt</td>
+              <td>V</td>
+            </tr>
+            <tr>
+              <td>Corrente</td>
+              <td><strong>I</strong></td>
+              <td>Ampère</td>
+              <td>A</td>
+            </tr>
+            <tr>
+              <td>Resistência</td>
+              <td><strong>R</strong></td>
+              <td>Ohm</td>
+              <td>Ω</td>
+            </tr>
+            <tr>
+              <td>Potência</td>
+              <td><strong>P</strong></td>
+              <td>Watt</td>
+              <td>W</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="bloco-info" style="border-left: 4px solid var(--amarelo);">
+      <h2>Exemplo Prático do Dia a Dia</h2>
+      <p>
+        Imagine um chuveiro de <strong>5500 W</strong> ligado em uma rede de <strong>220 V</strong>. Para saber qual a corrente que vai passar pelos fios:
+      </p>
+      <p style="font-size: 1.05rem;">
+        <strong>I = P ÷ V</strong> &nbsp;→&nbsp; <strong>5500 ÷ 220 = 25 A</strong>
+      </p>
+      <p style="margin-bottom: 0; color: var(--suave);">
+        Com esse número na mão (25 A), fica fácil consultar a tabela da <strong>NBR 5410</strong> para escolher corretamente a seção do cabo e o disjuntor de proteção.
+      </p>
+    </section>
+
+    <nav class="navegacao-guia">
+      <a href="eletricidade.html" class="btn btn-secundario">← Anterior: O que é Eletricidade</a>
+      <a href="ohm.html" class="btn btn-primario">Praticar na Calculadora Lei de Ohm →</a>
+    </nav>
+
+  </main>
+
+  <script src="menu.js?v=3"></script>
+</body>
+</html>
