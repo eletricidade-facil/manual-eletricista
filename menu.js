@@ -7,7 +7,8 @@
     { arquivo: 'circuitos.html', titulo: 'Circuitos e Cabos' },
     { arquivo: 'quadro.html', titulo: 'Quadro (QDC)' },
     { arquivo: 'consulta.html', titulo: 'Consulta Técnica' },
-    { arquivo: 'ferramentas-indicadas.html', titulo: 'Indicações' }
+    { arquivo: 'ferramentas-indicadas.html', titulo: 'Indicações' },
+    { arquivo: 'mapa-do-site.html', titulo: 'Mapa do Site' }
   ];
 
   // Injeta o estilo do topo, menu e rodapé uma única vez
