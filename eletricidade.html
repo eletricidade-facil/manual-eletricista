@@ -1,388 +1,392 @@
-
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Apostila do Eletricidade Fácil: o que é eletricidade, grandezas elétricas, CC x CA, cores NBR 5410, proteção e guias práticos.">
-  <title>Eletricidade na Prática (Apostila) — Eletricidade Fácil</title>
-
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8YYJLWMKPB"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-8YYJLWMKPB');
-  </script>
-
+  <title>Eletricidade | Eletricidade Fácil</title>
   <style>
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
     body {
-      font-family: Arial, Helvetica, sans-serif;
-      background-color: #f4f6f8;
-      color: #1e293b;
       margin: 0;
-      padding: 0;
-      line-height: 1.6;
+      font-family: Arial, sans-serif;
+      background: #12161f;
+      color: #eef2f7;
+      line-height: 1.65;
     }
 
-    .topo {
-      background-color: #0f172a;
-      color: #ffffff;
-      border-bottom: 3px solid #f59e0b;
-      padding: 14px 16px;
-    }
-
+    /* Cabeçalho padrão (igual ao mapa-do-site.html) */
     .topo-conteudo {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 12px 20px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 32px;
-}
-
-    .marca {
-      text-decoration: none;
-      color: #f59e0b;
-      font-size: 1.25rem;
-      font-weight: bold;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .marca span { color: #ffffff; }
-
-    .menu-sistema {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .menu-sistema a {
-      text-decoration: none;
-      color: #e2e8f0;
-      padding: 7px 12px;
-      border-radius: 5px;
-      font-size: 0.9rem;
-      font-weight: bold;
-    }
-
-    .menu-sistema a.ativo,
-    .menu-sistema a:hover {
-      background-color: #f59e0b;
-      color: #0f172a;
-    }
-
-    .container {
-      max-width: 940px;
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 28px 16px 44px;
-    }
-
-    .hero {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-top: 4px solid #f59e0b;
-      border-radius: 8px;
-      padding: 22px;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: 1.75rem;
-      color: #0f172a;
-    }
-
-    .hero p {
-      margin: 0;
-      color: #475569;
-    }
-
-    .indice {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-left: 4px solid #0284c7;
-      border-radius: 8px;
-      padding: 16px 18px;
-      margin-bottom: 22px;
-    }
-
-    .indice h2 {
-      margin: 0 0 10px;
-      font-size: 1.05rem;
-      color: #0f172a;
-    }
-
-    .indice-links {
+      padding: 12px 20px;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      border-bottom: 1px solid #2e3440;
     }
 
-    .indice-links a {
+    .topo-conteudo a {
+      color: #eef2f7;
       text-decoration: none;
-      background: #f1f5f9;
-      color: #0f172a;
-      padding: 6px 11px;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      font-weight: bold;
+      font-weight: 600;
     }
 
-    .indice-links a:hover {
-      background: #f59e0b;
+    .topo-conteudo nav,
+    #menu-principal {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 16px;
     }
 
-    .capitulo {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
+    /* Estrutura da página */
+    .container-pagina {
+      max-width: 1100px;
+      margin: 28px auto 56px;
+      padding: 0 20px;
+    }
+
+    .cabecalho-artigo {
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #2e3440;
+    }
+
+    .cabecalho-artigo h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      color: #7cc4ff;
+    }
+
+    .subtitulo {
+      margin: 0;
+      font-size: 1.1rem;
+      color: #b7c3d4;
+    }
+
+    .secao-conteudo {
+      margin-bottom: 36px;
+    }
+
+    .secao-conteudo h2 {
+      margin: 0 0 14px;
+      font-size: 1.4rem;
+      color: #f4f7fb;
+      border-left: 4px solid #2563eb;
+      padding-left: 12px;
+    }
+
+    .caixa-destaque {
+      background: #1b2230;
+      border: 1px solid #2e3440;
       border-radius: 8px;
       padding: 20px;
       margin-bottom: 20px;
-      scroll-margin-top: 16px;
     }
 
-    .capitulo h2 {
-      margin: 0 0 10px;
-      font-size: 1.3rem;
-      color: #0f172a;
-      border-left: 4px solid #f59e0b;
-      padding-left: 10px;
-    }
-
-    .grid-grandezas {
+    /* Grade de 3 colunas para Classificação */
+    .grade-tres {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin: 14px 0;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
     }
 
-    .card-grandeza {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+    .card-info {
+      background: #1b2230;
+      border: 1px solid #2e3440;
       border-radius: 8px;
-      padding: 14px;
+      padding: 18px;
     }
 
-    .card-grandeza h3 {
-      margin: 0 0 6px;
-      font-size: 1.02rem;
-      color: #0369a1;
+    .card-info h3 {
+      margin: 0 0 8px;
+      color: #7cc4ff;
+      font-size: 1.1rem;
     }
 
-    .card-grandeza p {
+    .card-info p {
       margin: 0;
-      font-size: 0.92rem;
-      color: #334155;
+      font-size: 0.96rem;
+      color: #dbe3ee;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 12px;
-      font-size: 0.92rem;
+    /* Lista de termos em cards */
+    .grade-termos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
     }
 
-    th, td {
-      border: 1px solid #cbd5e1;
-      padding: 9px 11px;
-      text-align: left;
-    }
-
-    th {
-      background: #f1f5f9;
-      color: #0f172a;
-    }
-
-    .card-pratica {
-      border: 1px solid #cbd5e1;
-      border-left: 4px solid #0284c7;
+    .termo-card {
+      background: #1b2230;
+      border: 1px solid #2e3440;
       border-radius: 8px;
       padding: 16px;
-      background: #f8fafc;
-      margin-top: 14px;
     }
 
-    .card-pratica h3 {
-      margin: 0 0 6px;
-      font-size: 1.08rem;
-      color: #0f172a;
+    .termo-card strong {
+      display: block;
+      color: #7cc4ff;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
     }
 
-    .alerta-seguranca {
-      background: #fef3c7;
-      border: 1px solid #f59e0b;
-      border-radius: 6px;
-      padding: 10px 12px;
-      color: #78350f;
-      font-size: 0.9rem;
-      margin: 10px 0 12px;
-    }
-
-    .btn-youtube {
+    .unidade-si {
       display: inline-block;
-      background: #dc2626;
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: bold;
-      padding: 9px 14px;
-      border-radius: 6px;
-      font-size: 0.92rem;
+      margin-top: 8px;
+      padding: 4px 10px;
+      background: #12161f;
+      border: 1px solid #3b475c;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
     }
 
-    .acoes-finais {
+    /* Linha do tempo */
+    .linha-tempo {
+      border-left: 2px solid #2563eb;
+      padding-left: 20px;
+      margin-left: 6px;
+    }
+
+    .marco-tempo {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .marco-tempo::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      background: #7cc4ff;
+      border-radius: 50%;
+      position: absolute;
+      left: -26px;
+      top: 7px;
+    }
+
+    .ano-marco {
+      display: inline-block;
+      font-weight: 700;
+      color: #7cc4ff;
+      margin-bottom: 4px;
+    }
+
+    .marco-tempo p {
+      margin: 0;
+      color: #dbe3ee;
+    }
+
+    /* Rodapé de navegação */
+    .links-rodape {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid #2e3440;
     }
 
-    .btn-acao {
-      text-decoration: none;
-      background: #0f172a;
-      color: #f59e0b;
-      font-weight: bold;
+    .btn-link {
+      display: inline-block;
       padding: 10px 16px;
+      background: #1b2230;
+      border: 1px solid #2e3440;
       border-radius: 6px;
-      font-size: 0.92rem;
+      color: #7cc4ff;
+      text-decoration: none;
+      font-weight: 600;
     }
 
-    .rodape {
-      background-color: #0f172a;
-      color: #94a3b8;
-      text-align: center;
-      padding: 18px 16px;
-      font-size: 0.88rem;
-      margin-top: 24px;
+    .btn-link:hover {
+      background: #243044;
     }
   </style>
 </head>
 <body>
 
-  <header class="topo">
-    <div class="topo-conteudo">
-      <a href="index.html" class="marca">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-          <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"></path>
-        </svg>
-        Eletricidade <span>Fácil</span>
-      </a>
-      <div id="menu-principal"></div>
-    </div>
+  <header class="topo-conteudo">
+    <a href="index.html">⚡ Eletricidade Fácil</a>
+    <nav id="menu-principal"></nav>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <h1>Apostila de Elétrica — Base Teórica e Prática</h1>
-      <p>Sequência direta para entender o conceito, conferir grandezas, respeitar a <strong>NBR 5410</strong> e a <strong>NR-10</strong> e só então partir para as calculadoras e vídeos de campo.</p>
-    </section>
+  <main class="container-pagina">
 
-    <nav class="indice" aria-label="Sumário">
-      <h2>Sumário da Apostila</h2>
-      <div class="indice-links">
-        <a href="#o-que-e">1. O que é Eletricidade</a>
-        <a href="#grandezas">2. Grandezas Elétricas</a>
-        <a href="#cc-ca">3. CC x CA</a>
-        <a href="#cores-protecao">4. Cores e Proteção</a>
-        <a href="#pratica-youtube">5. Prática e Vídeos</a>
-      </div>
-    </nav>
+    <div class="cabecalho-artigo">
+      <h1>Eletricidade</h1>
+      <p class="subtitulo">Estuda fenômenos obtidos pela presença e pelo fluxo das cargas elétricas.</p>
+    </div>
 
-    <section id="o-que-e" class="capitulo">
-      <h2>1. O que é Eletricidade</h2>
-      <p>É o fenômeno físico ligado ao movimento e à interação de cargas elétricas. Na rotina do eletricista, ela permite transferir energia de um ponto a outro para iluminar, aquecer ou acionar cargas com segurança.</p>
-    </section>
-
-    <section id="grandezas" class="capitulo">
-      <h2>2. Grandezas Elétricas Básicas</h2>
-      <p>Antes de escolher cabo ou disjuntor, vale fixar os quatro pilares que trabalham juntos:</p>
-
-      <div class="grid-grandezas">
-        <div class="card-grandeza">
-          <h3>Tensão — Volt (V)</h3>
-          <p>Força que empurra as cargas pelo circuito (ex.: 127 V / 220 V). Analogia: pressão da água no cano.</p>
-        </div>
-        <div class="card-grandeza">
-          <h3>Corrente — Ampère (A)</h3>
-          <p>Quantidade de carga que circula por segundo. Define bitola do cabo e disjuntor. Analogia: vazão.</p>
-        </div>
-        <div class="card-grandeza">
-          <h3>Resistência — Ohm (Ω)</h3>
-          <p>Oposição à passagem da corrente. Em chuveiros e aquecedores, vira calor. Analogia: estreitamento.</p>
-        </div>
-        <div class="card-grandeza">
-          <h3>Potência — Watt (W)</h3>
-          <p>Consumo ou entrega de energia por tempo. Relação prática: <strong>P = V × I</strong>.</p>
-        </div>
-      </div>
-
-      <div style="overflow-x: auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>Grandeza</th>
-              <th>Símbolo</th>
-              <th>Unidade</th>
-              <th>Exemplo de Cálculo</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Tensão</td>
-              <td>V (ou U)</td>
-              <td>Volt (V)</td>
-              <td>Rede 220 V</td>
-            </tr>
-            <tr>
-              <td>Corrente</td>
-              <td>I</td>
-              <td>Ampère (A)</td>
-              <td>Chuveiro 5500 W ÷ 220 V = <strong>25 A</strong></td>
-            </tr>
-            <tr>
-              <td>Resistência</td>
-              <td>R</td>
-              <td>Ohm (Ω)</td>
-              <td>R = V ÷ I</td>
-            </tr>
-            <tr>
-              <td>Potência</td>
-              <td>P</td>
-              <td>Watt (W)</td>
-              <td>P = V × I</td>
-            </tr>
-          </tbody>
-        </table>
+    <section class="secao-conteudo">
+      <div class="caixa-destaque">
+        <p>
+          A eletricidade é a área da Física que estuda fenômenos associados às cargas elétricas.
+          Exemplos comuns incluem os fenômenos naturais causados pelos relâmpagos, a eletricidade
+          estática e as correntes elétricas que percorrem os fios de uma instalação.
+        </p>
+        <p>
+          Existem dois tipos de carga elétrica: <strong>positiva</strong> e <strong>negativa</strong>.
+          A carga positiva é representada pelos <strong>prótons</strong> e a negativa pelos
+          <strong>elétrons</strong>. Os <strong>nêutrons</strong> são partículas sem carga (neutras).
+          Quando um <strong>átomo</strong> ganha ou perde elétrons, ele fica eletricamente carregado
+          — ou seja, <strong>ionizado</strong>.
+        </p>
       </div>
     </section>
 
-    <section id="cc-ca" class="capitulo">
-      <h2>3. Corrente Contínua (CC) x Corrente Alternada (CA)</h2>
-      <p><strong>CC</strong> mantém o sentido constante (pilhas, baterias, fontes). <strong>CA</strong> inverte o sentido periodicamente (60 Hz na rede residencial brasileira), facilitando o transporte a longas distâncias.</p>
-    </section>
+    <section class="secao-conteudo">
+      <h2>Classificação</h2>
+      <p>O estudo da eletricidade é dividido em três grandes partes:</p>
 
-    <section id="cores-protecao" class="capitulo">
-      <h2>4. Cores (NBR 5410) e Proteção</h2>
-      <p>Na identificação de condutores, reserve <strong>azul-claro</strong> para neutro e <strong>verde ou verde-amarelo</strong> para proteção (terra). No quadro, combine disjuntores termomagnéticos com <strong>IDR</strong> (proteção contra choques/fugas) e <strong>DPS</strong> (surtos).</p>
-      <div class="acoes-finais">
-        <a href="ohm.html" class="btn-acao">Calculadora Lei de Ohm →</a>
-        <a href="circuitos.html" class="btn-acao">Dimensionar Circuitos →</a>
-        <a href="quadro.html" class="btn-acao">Montar QDC →</a>
+      <div class="grade-tres">
+        <article class="card-info">
+          <h3>Eletrostática</h3>
+          <p>
+            Estuda as propriedades e o comportamento das cargas elétricas em repouso. Abrange
+            conceitos como tipos de eletrização, força eletrostática, campo elétrico e potencial
+            elétrico.
+          </p>
+        </article>
+
+        <article class="card-info">
+          <h3>Eletrodinâmica</h3>
+          <p>
+            Estuda o comportamento das cargas elétricas em movimento. Trata principalmente da
+            corrente elétrica e dos circuitos com resistores, geradores e capacitores. Os raios são
+            um exemplo marcante de cargas em movimento.
+          </p>
+        </article>
+
+        <article class="card-info">
+          <h3>Eletromagnetismo</h3>
+          <p>
+            Estuda de forma unificada a eletricidade e o magnetismo. Baseia-se na relação entre a
+            corrente elétrica produzida pela variação de um campo magnético e o campo magnético
+            gerado por uma corrente elétrica. Associado a ímãs, esse efeito pode gerar força
+            eletromagnética.
+          </p>
+        </article>
       </div>
     </section>
 
+    <section class="secao-conteudo">
+      <h2>Termos da Eletricidade</h2>
+      <p>Além de campo eletromagnético e indução eletromagnética, estes conceitos são a base para ler projetos e normas técnicas:</p>
 
+      <div class="grade-termos">
+        <div class="termo-card">
+          <strong>Carga elétrica</strong>
+          Propriedade das partículas subatômicas que determina suas interações eletromagnéticas.
+          A matéria carregada produz e sofre ação de campos eletromagnéticos.
+          <span class="unidade-si">SI: coulomb (C) = ampère-segundo (A·s)</span>
+        </div>
+
+        <div class="termo-card">
+          <strong>Campo elétrico</strong>
+          Efeito produzido por uma carga no espaço ao seu redor, capaz de exercer força sobre
+          outras partículas carregadas.
+          <span class="unidade-si">SI: volt por metro (V/m) ou N/C</span>
+        </div>
+
+        <div class="termo-card">
+          <strong>Potencial elétrico</strong>
+          Capacidade de realizar trabalho elétrico ao deslocar uma carga entre dois pontos.
+          <span class="unidade-si">SI: volt (V) = joule por coulomb (J/C)</span>
+        </div>
+
+        <div class="termo-card">
+          <strong>Corrente elétrica</strong>
+          Quantidade de carga elétrica que atravessa uma seção de um condutor por unidade de tempo.
+          <span class="unidade-si">SI: ampère (A) = coulomb por segundo (C/s)</span>
+        </div>
+
+        <div class="termo-card">
+          <strong>Potência elétrica</strong>
+          Quantidade de energia elétrica convertida (em luz, calor ou movimento) por unidade de tempo.
+          <span class="unidade-si">SI: watt (W) = joule por segundo (J/s)</span>
+        </div>
+
+        <div class="termo-card">
+          <strong>Energia elétrica</strong>
+          Energia armazenada ou distribuída na forma elétrica.
+          <span class="unidade-si">SI: joule (J)</span>
+        </div>
+      </div>
     </section>
+
+    <section class="secao-conteudo">
+      <h2>História da Eletricidade</h2>
+      <div class="linha-tempo">
+        <div class="marco-tempo">
+          <span class="ano-marco">Por volta de 600 a.C. — Tales de Mileto</span>
+          <p>
+            O matemático grego observou que, ao esfregar âmbar (resina fóssil) em pele de carneiro,
+            ele atraía pequenos fragmentos de madeira e palha. Da palavra latina <em>electrum</em>
+            (âmbar) originou-se o termo "eletricidade".
+          </p>
+        </div>
+
+        <div class="marco-tempo">
+          <span class="ano-marco">1752 — Benjamin Franklin</span>
+          <p>
+            Com um experimento usando uma pipa de seda, fio e chave metálica durante uma tempestade,
+            Franklin comprovou que os raios são descargas elétricas de grande porte. A partir dessa
+            conclusão, propôs hastes metálicas aterradas junto às construções, criando o primeiro
+            para-raios.
+          </p>
+        </div>
+
+        <div class="marco-tempo">
+          <span class="ano-marco">1880 e 1882 — Thomas Alva Edison</span>
+          <p>
+            Desenvolveu a lâmpada incandescente comercial (em corrente contínua) e, em 1882,
+            inaugurou o primeiro sistema de distribuição em corrente contínua na cidade de Nova York.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao-conteudo">
+      <h2>Eletricidade no Brasil</h2>
+      <div class="linha-tempo">
+        <div class="marco-tempo">
+          <span class="ano-marco">1879 — Primeira iluminação elétrica permanente</span>
+          <p>
+            Por concessão de Dom Pedro II, Thomas Alva Edison introduziu equipamentos no país,
+            instalando a primeira iluminação elétrica permanente na atual Central do Brasil, no Rio
+            de Janeiro.
+          </p>
+        </div>
+
+        <div class="marco-tempo">
+          <span class="ano-marco">1881 — Iluminação externa pública</span>
+          <p>
+            A Diretoria Geral dos Telégrafos instalou a primeira iluminação elétrica externa pública
+            na atual Praça da República, também no Rio de Janeiro.
+          </p>
+        </div>
+
+        <div class="marco-tempo">
+          <span class="ano-marco">1883 — Primeira usina hidrelétrica e serviço público</span>
+          <p>
+            Entrou em operação a primeira usina hidrelétrica do país, no Ribeirão do Inferno
+            (afluente do rio Jequitinhonha), em Diamantina (MG). No mesmo ano, D. Pedro II inaugurou
+            em Campos (RJ) o primeiro serviço público de iluminação elétrica da América do Sul.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="links-rodape">
+      <a class="btn-link" href="mapa-do-site.html">← Voltar ao Mapa do Site</a>
+      <a class="btn-link" href="ohm.html">Avançar para Lei de Ohm →</a>
+    </div>
+
   </main>
 
-  <footer id="rodape-principal" class="rodape"></footer>
-  <script src="menu.js?v=5"></script>
 </body>
 </html>
