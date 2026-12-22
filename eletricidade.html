@@ -88,7 +88,7 @@
       margin-bottom: 20px;
     }
 
-    /* Grade de 3 colunas para Classificação */
+    /* Grade de 3 colunas */
     .grade-tres {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -146,7 +146,7 @@
       color: #cbd5e1;
     }
 
-    /* Linha do tempo */
+    /* Linha do trajeto da energia */
     .linha-tempo {
       border-left: 2px solid #2563eb;
       padding-left: 20px;
@@ -217,165 +217,139 @@
   <main class="container-pagina">
 
     <div class="cabecalho-artigo">
-      <h1>Eletricidade</h1>
-      <p class="subtitulo">Estuda fenômenos obtidos pela presença e pelo fluxo das cargas elétricas.</p>
+      <h1>Eletricidade na Prática</h1>
+      <p class="subtitulo">Como a energia elétrica nasce, assume diferentes formas e chega até a sua casa.</p>
     </div>
 
     <section class="secao-conteudo">
       <div class="caixa-destaque">
         <p>
-          A eletricidade é a área da Física que estuda fenômenos associados às cargas elétricas.
-          Exemplos comuns incluem os fenômenos naturais causados pelos relâmpagos, a eletricidade
-          estática e as correntes elétricas que percorrem os fios de uma instalação.
+          Na física, a eletricidade é resultado do comportamento das cargas elétricas dentro da
+          matéria. No dia a dia, ela é uma forma de <strong>energia versátil</strong>: pode ser
+          transportada por longas distâncias e convertida rapidamente em luz, calor, movimento ou
+          som dentro de uma instalação residencial.
         </p>
         <p>
-          Existem dois tipos de carga elétrica: <strong>positiva</strong> e <strong>negativa</strong>.
-          A carga positiva é representada pelos <strong>prótons</strong> e a negativa pelos
-          <strong>elétrons</strong>. Os <strong>nêutrons</strong> são partículas sem carga (neutras).
-          Quando um <strong>átomo</strong> ganha ou perde elétrons, ele fica eletricamente carregado
-          — ou seja, <strong>ionizado</strong>.
+          Os materiais se comportam de formas diferentes diante dela: <strong>condutores</strong>
+          (como cobre e alumínio) deixam a corrente passar com facilidade, enquanto
+          <strong>isolantes</strong> (como PVC e borracha) bloqueiam esse caminho para garantir
+          segurança.
         </p>
       </div>
     </section>
 
     <section class="secao-conteudo">
-      <h2>Classificação</h2>
-      <p>O estudo da eletricidade é dividido em três grandes partes:</p>
+      <h2>Formas de Manifestação</h2>
+      <p>Na rotina técnica e doméstica, a eletricidade aparece principalmente de três maneiras:</p>
 
       <div class="grade-tres">
         <article class="card-info">
-          <h3>Eletrostática</h3>
+          <h3>Corrente Contínua (CC)</h3>
           <p>
-            Estuda as propriedades e o comportamento das cargas elétricas em repouso. Abrange
-            conceitos como tipos de eletrização, força eletrostática, campo elétrico e potencial
-            elétrico.
+            As cargas fluem sempre no mesmo sentido. É o tipo de energia fornecida por pilhas,
+            baterias, placas solares e fontes de carregadores eletrônicos.
           </p>
         </article>
 
         <article class="card-info">
-          <h3>Eletrodinâmica</h3>
+          <h3>Corrente Alternada (CA)</h3>
           <p>
-            Estuda o comportamento das cargas elétricas em movimento. Trata principalmente da
-            corrente elétrica e dos circuitos com resistores, geradores e capacitores. Os raios são
-            um exemplo marcante de cargas em movimento.
+            Inverte o sentido do fluxo várias vezes por segundo. É o padrão da rede pública que
+            abastece casas e comércios por ser mais fácil de transformar e transmitir.
           </p>
         </article>
 
         <article class="card-info">
-          <h3>Eletromagnetismo</h3>
+          <h3>Eletricidade Estática</h3>
           <p>
-            Estuda de forma unificada a eletricidade e o magnetismo. Baseia-se na relação entre a
-            corrente elétrica produzida pela variação de um campo magnético e o campo magnético
-            gerado por uma corrente elétrica. Associado a ímãs, esse efeito pode gerar força
-            eletromagnética.
+            Acúmulo de cargas na superfície de um material após atrito ou contato. Aparece naquele
+            pequeno choque ao tocar em uma maçaneta ou em descargas atmosféricas.
           </p>
         </article>
       </div>
     </section>
 
     <section class="secao-conteudo">
-      <h2>Termos da Eletricidade</h2>
-      <p>Além de campo eletromagnético e indução eletromagnética, estes conceitos são a base para ler projetos e normas técnicas:</p>
+      <h2>Conceitos que Você Encontra em Todo Projeto</h2>
+      <p>Antes de dimensionar cabos ou disjuntores, vale reconhecer estes termos básicos:</p>
 
       <div class="grade-termos">
         <div class="termo-card">
-          <strong>Carga elétrica</strong>
-          Propriedade das partículas subatômicas que determina suas interações eletromagnéticas.
-          A matéria carregada produz e sofre ação de campos eletromagnéticos.
-          <span class="unidade-si">SI: coulomb (C) = ampère-segundo (A·s)</span>
+          <strong>Tensão Elétrica</strong>
+          É a "força" ou diferença de potencial que empurra os elétrons pelo circuito. No Brasil,
+          os padrões residenciais mais comuns são 127 V e 220 V.
+          <span class="unidade-si">Unidade: volt (V)</span>
         </div>
 
         <div class="termo-card">
-          <strong>Campo elétrico</strong>
-          Efeito produzido por uma carga no espaço ao seu redor, capaz de exercer força sobre
-          outras partículas carregadas.
-          <span class="unidade-si">SI: volt por metro (V/m) ou N/C</span>
+          <strong>Corrente Elétrica</strong>
+          Quantidade de carga que passa pelo fio a cada segundo. Quanto maior o consumo de um
+          equipamento, maior a corrente exigida.
+          <span class="unidade-si">Unidade: ampère (A)</span>
         </div>
 
         <div class="termo-card">
-          <strong>Potencial elétrico</strong>
-          Capacidade de realizar trabalho elétrico ao deslocar uma carga entre dois pontos.
-          <span class="unidade-si">SI: volt (V) = joule por coulomb (J/C)</span>
+          <strong>Frequência</strong>
+          Número de vezes que a corrente alternada muda de sentido por segundo. No sistema
+          interligado brasileiro, o padrão é 60 ciclos por segundo.
+          <span class="unidade-si">Unidade: hertz (Hz)</span>
         </div>
 
         <div class="termo-card">
-          <strong>Corrente elétrica</strong>
-          Quantidade de carga elétrica que atravessa uma seção de um condutor por unidade de tempo.
-          <span class="unidade-si">SI: ampère (A) = coulomb por segundo (C/s)</span>
+          <strong>Potência Ativa</strong>
+          Parcela da energia elétrica realmente transformada em trabalho útil (iluminação,
+          aquecimento ou motor).
+          <span class="unidade-si">Unidade: watt (W)</span>
         </div>
 
         <div class="termo-card">
-          <strong>Potência elétrica</strong>
-          Quantidade de energia elétrica convertida (em luz, calor ou movimento) por unidade de tempo.
-          <span class="unidade-si">SI: watt (W) = joule por segundo (J/s)</span>
+          <strong>Consumo de Energia</strong>
+          Potência utilizada multiplicada pelo tempo de uso — é exatamente o valor medido na sua
+          conta de luz.
+          <span class="unidade-si">Unidade: quilowatt-hora (kWh)</span>
         </div>
 
         <div class="termo-card">
-          <strong>Energia elétrica</strong>
-          Energia armazenada ou distribuída na forma elétrica.
-          <span class="unidade-si">SI: joule (J)</span>
+          <strong>Condutor de Proteção (Terra)</strong>
+          Caminho seguro ligado ao solo para desviar correntes de fuga, evitando choques elétricos
+          conforme a NBR 5410.
+          <span class="unidade-si">Cor padrão: verde ou verde-amarelo</span>
         </div>
       </div>
     </section>
 
     <section class="secao-conteudo">
-      <h2>História da Eletricidade</h2>
+      <h2>Da Usina até a Sua Tomada</h2>
       <div class="linha-tempo">
         <div class="marco-tempo">
-          <span class="ano-marco">Por volta de 600 a.C. — Tales de Mileto</span>
+          <span class="ano-marco">1. Geração</span>
           <p>
-            O matemático grego observou que, ao esfregar âmbar (resina fóssil) em pele de carneiro,
-            ele atraía pequenos fragmentos de madeira e palha. Da palavra latina <em>electrum</em>
-            (âmbar) originou-se o termo "eletricidade".
+            A energia elétrica é produzida em usinas hidrelétricas, solares, eólicas ou
+            termelétricas, transformando fontes primárias em corrente elétrica.
           </p>
         </div>
 
         <div class="marco-tempo">
-          <span class="ano-marco">1752 — Benjamin Franklin</span>
+          <span class="ano-marco">2. Transmissão</span>
           <p>
-            Com um experimento usando uma pipa de seda, fio e chave metálica durante uma tempestade,
-            Franklin comprovou que os raios são descargas elétricas de grande porte. A partir dessa
-            conclusão, propôs hastes metálicas aterradas junto às construções, criando o primeiro
-            para-raios.
+            Subestações elevam a tensão para valores muito altos para percorrer grandes distâncias
+            pelas torres metálicas com menos perdas nos cabos.
           </p>
         </div>
 
         <div class="marco-tempo">
-          <span class="ano-marco">1880 e 1882 — Thomas Alva Edison</span>
+          <span class="ano-marco">3. Distribuição</span>
           <p>
-            Desenvolveu a lâmpada incandescente comercial (em corrente contínua) e, em 1882,
-            inaugurou o primeiro sistema de distribuição em corrente contínua na cidade de Nova York.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="secao-conteudo">
-      <h2>Eletricidade no Brasil</h2>
-      <div class="linha-tempo">
-        <div class="marco-tempo">
-          <span class="ano-marco">1879 — Primeira iluminação elétrica permanente</span>
-          <p>
-            Por concessão de Dom Pedro II, Thomas Alva Edison introduziu equipamentos no país,
-            instalando a primeira iluminação elétrica permanente na atual Central do Brasil, no Rio
-            de Janeiro.
+            Perto das cidades, a tensão é reduzida nos transformadores dos postes para os níveis de
+            uso comercial e residencial.
           </p>
         </div>
 
         <div class="marco-tempo">
-          <span class="ano-marco">1881 — Iluminação externa pública</span>
+          <span class="ano-marco">4. Instalação Interna</span>
           <p>
-            A Diretoria Geral dos Telégrafos instalou a primeira iluminação elétrica externa pública
-            na atual Praça da República, também no Rio de Janeiro.
-          </p>
-        </div>
-
-        <div class="marco-tempo">
-          <span class="ano-marco">1883 — Primeira usina hidrelétrica e serviço público</span>
-          <p>
-            Entrou em operação a primeira usina hidrelétrica do país, no Ribeirão do Inferno
-            (afluente do rio Jequitinhonha), em Diamantina (MG). No mesmo ano, D. Pedro II inaugurou
-            em Campos (RJ) o primeiro serviço público de iluminação elétrica da América do Sul.
+            Após o medidor, a energia entra no quadro de distribuição (QDC) e segue pelos circuitos
+            protegidos até tomadas, lâmpadas e equipamentos.
           </p>
         </div>
       </div>
