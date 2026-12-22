@@ -101,6 +101,35 @@
   border-radius: 6px;
   margin-bottom: 12px;
 }
+  .card-topico {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.card-topico-texto {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.card-topico-img {
+  width: 156px;
+  height: 156px;
+  flex: 0 0 306px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+@media (max-width: 480px) {
+  .card-topico-img {
+    width: 92px;
+    height: 92px;
+    flex: 0 0 92px;
+  }
+}
     
   </style>
 </head>
@@ -118,15 +147,21 @@
 
   <main class="conteudo-mapa">
 
-    <section class="bloco-mapa">
+ 
       <h2>Temas Dedicados</h2>
       <div class="grade-topicos">
-
-      <article class="card-topico">
-  <img src="img/card-eletricidade.jpg" alt="Ondas elétricas e bobina de cobre">
-  <h3>Eletricidade na Prática</h3>
-  <p>Formas de energia, CC, CA, grandezas essenciais e o trajeto da usina até a tomada.</p>
-  <a href="eletricidade.html">Abrir</a>
+<article class="card-topico">
+  <div class="card-topico-texto">
+    <h3>Eletricidade na Prática</h3>
+    <p>Formas de energia, CC, CA, grandezas essenciais e o trajeto da usina até a tomada.</p>
+    <a href="eletricidade.html">Abrir</a>
+  </div>
+  <img
+    class="card-topico-img"
+    src="img/card-eletricidade.jpg"
+    alt="Bobina de cobre elétrica com ondas senoidais e subestação de alta tensão ao fundo"
+    loading="lazy"
+  >
 </article>
 
         <!-- MODELO PARA NOVOS ASSUNTOS: copie este bloco quando criar uma página nova
