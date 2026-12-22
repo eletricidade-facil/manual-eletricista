@@ -4,12 +4,151 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Corrente Contínua (CC) — Manual do Eletricista</title>
-  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --fundo: #0f172a;
+      --superficie: #162033;
+      --borda: #2b3a55;
+      --texto: #e2e8f0;
+      --texto-suave: #94a3b8;
+      --destaque: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--fundo);
+      color: var(--texto);
+      line-height: 1.65;
+    }
+
+    .topo {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 20px 20px;
+      border-bottom: 1px solid var(--borda);
+    }
+
+    .topo nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .topo nav a {
+      text-decoration: none;
+      color: var(--texto);
+      background: var(--superficie);
+      border: 1px solid var(--borda);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .topo nav a:hover {
+      border-color: var(--destaque);
+      color: var(--destaque);
+    }
+
+    .topo h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+    }
+
+    .topo p {
+      margin: 0;
+      color: var(--texto-suave);
+    }
+
+    .conteudo {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .conteudo section {
+      background: var(--superficie);
+      border: 1px solid var(--borda);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+
+    .conteudo h2 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+      color: var(--destaque);
+    }
+
+    .conteudo ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .conteudo li + li {
+      margin-top: 8px;
+    }
+
+    .banner-cc {
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--borda);
+      display: block;
+      margin-top: 12px;
+    }
+
+    code {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--borda);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.92em;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.95rem;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid var(--borda);
+    }
+
+    th {
+      color: var(--destaque);
+      background: rgba(15, 23, 42, 0.45);
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    @media (max-width: 640px) {
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="topo">
     <nav aria-label="Navegação da página">
-      <a href="eletricidade.html">← Voltar para Eletricidade</a>
+      <a href="mapa-do-site.html">← Voltar para Mapa do Site</a>
       <a href="index.html">Início</a>
     </nav>
     <h1>Corrente Contínua (CC)</h1>
@@ -20,6 +159,12 @@
     <section>
       <h2>O que é Corrente Contínua</h2>
       <p>Na corrente contínua (CC ou DC), os elétrons se deslocam sempre no mesmo sentido, entre polos definidos (positivo <strong>+</strong> e negativo <strong>−</strong>). Diferente da rede da concessionária, a tensão tende a manter polaridade constante.</p>
+      <img
+        class="banner-cc"
+        src="img/cc-bateria.jpeg"
+        alt="Banco de baterias de corrente contínua com barramentos de cobre e multímetro digital em bancada técnica"
+        loading="lazy"
+      >
     </section>
 
     <section>
