@@ -4,15 +4,86 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mapa do Site | Eletricidade Fácil</title>
-  <link rel="stylesheet" href="style.css">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #12161f;
+      color: #eef2f7;
+    }
+
+    .topo-conteudo {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .topo-conteudo a {
+      color: #eef2f7;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .topo-conteudo nav,
+    #menu-principal {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+    }
+
+    .topo-pagina,
+    .conteudo-mapa {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 20px;
+    }
+
+    .bloco-mapa {
+      margin-bottom: 32px;
+    }
+
+    .grade-topicos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .card-topico {
+      padding: 16px;
+      background: #1b2230;
+      border: 1px solid #2e3440;
+      border-radius: 8px;
+    }
+
+    .card-topico a {
+      display: inline-block;
+      margin-top: 8px;
+      color: #7cc4ff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
 </head>
 <body>
 
-  <header class="topo-pagina">
-    <a href="index.html">← Voltar para o início</a>
+  <header class="topo-conteudo">
+    <a href="index.html">⚡ Eletricidade Fácil</a>
+    <nav id="menu-principal"></nav>
+  </header>
+
+  <section class="topo-pagina">
     <h1>Mapa do Site</h1>
     <p>Escolha o assunto de teoria, consulta ou serviço que deseja abrir.</p>
-  </header>
+  </section>
 
   <main class="conteudo-mapa">
 
