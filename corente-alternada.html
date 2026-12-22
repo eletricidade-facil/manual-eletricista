@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Corrente Alternada (CA) explicada de forma simples: 60 Hz, fase, neutro, terra, medições e proteção NBR 5410.">
+  <title>Corrente Alternada (CA) — Eletricidade Fácil</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8YYJLWMKPB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8YYJLWMKPB');
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f6f8;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+      line-height: 1.65;
+    }
+
+    .topo {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-bottom: 3px solid #f59e0b;
+      padding: 14px 16px;
+    }
+
+    .topo-conteudo {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .marca {
+      text-decoration: none;
+      color: #f59e0b;
+      font-size: 1.25rem;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .marca span { color: #ffffff; }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 16px 44px;
+    }
+
+    .cabecalho-pagina {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-top: 4px solid #f59e0b;
+      border-radius: 8px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .cabecalho-pagina h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      color: #0f172a;
+    }
+
+    .cabecalho-pagina p {
+      margin: 0;
+      color: #475569;
+    }
+
+    .secao {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .secao h2 {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+      color: #0f172a;
+      border-left: 4px solid #f59e0b;
+      padding-left: 10px;
+    }
+
+    .grade-condutores {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .box-condutor {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .box-condutor h3 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+      color: #0f172a;
+    }
+
+    .box-condutor p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+
+    .aviso {
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      border-radius: 8px;
+      padding: 14px 16px;
+      color: #78350f;
+      font-size: 0.94rem;
+      margin-top: 12px;
+    }
+
+    .acoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-link {
+      text-decoration: none;
+      background: #0f172a;
+      color: #f59e0b;
+      font-weight: bold;
+      padding: 10px 15px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+
+    .btn-youtube {
+      text-decoration: none;
+      background: #dc2626;
+      color: #ffffff;
+      font-weight: bold;
+      padding: 10px 15px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+
+    .rodape {
+      background-color: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 18px 16px;
+      font-size: 0.88rem;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topo">
+    <div class="topo-conteudo">
+      <a href="index.html" class="marca">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"></path>
+        </svg>
+        Eletricidade <span>Fácil</span>
+      </a>
+      <div id="menu-principal"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="cabecalho-pagina">
+      <h1>Corrente Alternada (CA)</h1>
+      <p>É o tipo de energia que chega na tomada da casa e no quadro de distribuição. Na prática, ela troca de sentido o tempo todo para facilitar o transporte e o uso seguro.</p>
+    </section>
+
+    <section class="secao">
+      <h2>1. O que significa "alternar" (e os 60 Hz)</h2>
+      <p>Enquanto na corrente contínua (CC) a polaridade fica parada (como numa pilha), na <strong>CA</strong> a tensão sobe, zera, inverte e volta. No Brasil, esse ciclo completo acontece <strong>60 vezes por segundo (60 Hz)</strong>.</p>
+      <p>Na obra, o valor que você lê no multímetro (por exemplo, 127 V ou 220 V) é o <strong>valor eficaz (RMS)</strong> — o equivalente prático ao que uma carga resistiva, como um chuveiro ou ferro, sente de aquecimento.</p>
+    </section>
+
+    <section class="secao">
+      <h2>2. Por que a rede usa CA?</h2>
+      <p>A grande vantagem da CA é poder usar <strong>transformadores</strong>. Na transmissão entre usina e cidade, sobe-se a tensão para reduzir a corrente e as perdas nos cabos; perto do bairro, abaixa-se a tensão até o padrão de consumo.</p>
+      <p>Além disso, motores de indução (bombas, ventiladores, compressores) funcionam de forma simples e robusta em CA.</p>
+    </section>
+
+    <section class="secao">
+      <h2>3. Condutores na prática (NBR 5410)</h2>
+      <div class="grade-condutores">
+        <div class="box-condutor">
+          <h3>Fase</h3>
+          <p>Condutor energizado em relação à terra. É quem deve ser interrompido por interruptores e disjuntores monopolares.</p>
+        </div>
+        <div class="box-condutor">
+          <h3>Neutro (azul-claro)</h3>
+          <p>Fecha o caminho de retorno em sistemas com neutro. Nunca trate como "fio morto" sem testar antes.</p>
+        </div>
+        <div class="box-condutor">
+          <h3>Proteção / Terra (verde ou verde-amarelo)</h3>
+          <p>Liga massas metálicas ao aterramento para ajudar na atuação das proteções em caso de fuga.</p>
+        </div>
+      </div>
+      <div class="aviso">
+        <strong>Atenção de campo:</strong> Em serviços em CA, desligar o disjuntor não dispensa o teste de ausência de tensão. Em instalações com retorno de gerador ou inversor, o cuidado é redobrado.
+      </div>
+    </section>
+
+    <section class="secao">
+      <h2>4. Diferença rápida: CA x CC no dia a dia</h2>
+      <p><strong>CA:</strong> tomadas, iluminação, chuveiro, ar-condicionado, motores de rede. <strong>CC:</strong> baterias, fontes chaveadas, painéis solares (antes do inversor), eletrônica.</p>
+      <div class="acoes">
+        <a href="corrente-continua.html" class="btn-link">Ver Corrente Contínua (CC) →</a>
+        <a href="circuitos.html" class="btn-link">Dimensionar Circuitos →</a>
+        <a href="mapa-do-site.html" class="btn-link">Voltar ao Mapa do Site</a>
+      </div>
+    </section>
+
+    <section class="secao">
+      <h2>5. Na bancada (vídeo complementar)</h2>
+      <p>Depois de conferir os conceitos acima, acompanhe a medição e a conferência de circuitos nos vídeos do canal.</p>
+      <div class="acoes">
+        <a href="https://www.youtube.com/@manoeljoaquim6394" target="_blank" rel="noopener" class="btn-youtube">Assistir no YouTube (@manoeljoaquim6394) →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="rodape-principal" class="rodape"></footer>
+  <script src="menu.js?v=5"></script>
+</body>
+</html>
