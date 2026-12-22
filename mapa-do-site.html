@@ -14,6 +14,7 @@
       font-family: Arial, sans-serif;
       background: #12161f;
       color: #eef2f7;
+      line-height: 1.6;
     }
 
     .topo-conteudo {
@@ -25,6 +26,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 32px;
+      border-bottom: 1px solid #2e3440;
     }
 
     .topo-conteudo a {
@@ -51,6 +53,14 @@
       margin-bottom: 32px;
     }
 
+    .bloco-mapa h2 {
+      margin: 0 0 14px;
+      font-size: 1.3rem;
+      color: #f4f7fb;
+      border-left: 4px solid #2563eb;
+      padding-left: 12px;
+    }
+
     .grade-topicos {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -58,15 +68,27 @@
     }
 
     .card-topico {
-      padding: 16px;
+      padding: 18px;
       background: #1b2230;
       border: 1px solid #2e3440;
       border-radius: 8px;
     }
 
+    .card-topico h3 {
+      margin: 0 0 8px;
+      color: #7cc4ff;
+      font-size: 1.1rem;
+    }
+
+    .card-topico p {
+      margin: 0;
+      color: #dbe3ee;
+      font-size: 0.96rem;
+    }
+
     .card-topico a {
       display: inline-block;
-      margin-top: 8px;
+      margin-top: 12px;
       color: #7cc4ff;
       text-decoration: none;
       font-weight: 600;
@@ -82,62 +104,40 @@
 
   <section class="topo-pagina">
     <h1>Mapa do Site</h1>
-    <p>Escolha o assunto de teoria, consulta ou serviço que deseja abrir.</p>
+    <p>Páginas complementares, guias temáticos e práticas que não ficam repetidas no menu superior.</p>
   </section>
 
   <main class="conteudo-mapa">
 
     <section class="bloco-mapa">
-      <h2>Fundamentos e Teoria</h2>
+      <h2>Temas Dedicados</h2>
       <div class="grade-topicos">
 
         <article class="card-topico">
-          <h3>Início</h3>
-          <p>Visão geral do portal Eletricidade Fácil e acesso rápido às áreas.</p>
-          <a href="index.html">Abrir</a>
+          <h3>Eletricidade na Prática</h3>
+          <p>Formas de energia, CC, CA, grandezas essenciais e o trajeto da usina até a tomada.</p>
+          <a href="eletricidade.html">Abrir</a>
         </article>
 
+        <!-- MODELO PARA NOVOS ASSUNTOS: copie este bloco quando criar uma página nova
         <article class="card-topico">
-          <h3>Lei de Ohm</h3>
-          <p>Relação entre tensão, corrente, resistência e potência elétrica.</p>
-          <a href="ohm.html">Abrir</a>
+          <h3>Título do Novo Assunto</h3>
+          <p>Resumo curto do que o visitante vai encontrar nessa página.</p>
+          <a href="nome-da-nova-pagina.html">Abrir</a>
         </article>
-
-        <article class="card-topico">
-          <h3>Circuitos e Cabos</h3>
-          <p>Organização de circuitos, condutores e boas práticas de ligação.</p>
-          <a href="circuitos.html">Abrir</a>
-        </article>
-
-        <article class="card-topico">
-          <h3>Quadro (QDC)</h3>
-          <p>Distribuição, disjuntores e proteção do sistema elétrico.</p>
-          <a href="quadro.html">Abrir</a>
-        </article>
+        -->
 
       </div>
     </section>
 
     <section class="bloco-mapa">
-      <h2>Consulta, Prática e Indicações</h2>
+      <h2>Situações Comuns de Serviço</h2>
       <div class="grade-topicos">
 
-        <article class="card-topico">
-          <h3>Consulta Técnica</h3>
-          <p>Referências rápidas e apoio para conferência em campo.</p>
-          <a href="consulta.html">Abrir</a>
-        </article>
-
-        <article class="card-topico">
-          <h3>Indicações</h3>
-          <p>Ferramentas e materiais recomendados para o dia a dia.</p>
-          <a href="ferramentas-indicadas.html">Abrir</a>
-        </article>
-
-        <!-- MODELO PARA NOVOS ASSUNTOS: copie este bloco quando criar uma página nova
+        <!-- MODELO PARA PRÁTICA DE CAMPO: ative quando publicar a página
         <article class="card-topico">
           <h3>Instalação de Lâmpada</h3>
-          <p>Materiais, esquema de ligação, normas e vídeo do canal.</p>
+          <p>Materiais, ligação segura conforme NR-10 / NBR 5410 e vídeo do canal.</p>
           <a href="pratica-lampada.html">Abrir</a>
         </article>
         -->
