@@ -3,7 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mapa do site Eletricidade Fácil: guias temáticos, corrente contínua, corrente alternada e práticas de campo.">
   <title>Mapa do Site | Eletricidade Fácil</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8YYJLWMKPB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8YYJLWMKPB');
+  </script>
+
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -49,6 +60,17 @@
       padding: 0 20px;
     }
 
+    .topo-pagina h1 {
+      margin: 0 0 6px;
+      font-size: 1.8rem;
+      color: #ffffff;
+    }
+
+    .topo-pagina p {
+      margin: 0;
+      color: #cbd5e1;
+    }
+
     .bloco-mapa {
       margin-bottom: 32px;
     }
@@ -61,17 +83,28 @@
       padding-left: 12px;
     }
 
+    /* Grade: 2 colunas confortáveis no PC, 1 no celular */
     .grade-topicos {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
 
     .card-topico {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
       padding: 18px;
       background: #1b2230;
       border: 1px solid #2e3440;
       border-radius: 8px;
+    }
+
+    .card-topico-texto {
+      flex: 1 1 auto;
+      min-width: 0;
     }
 
     .card-topico h3 {
@@ -93,44 +126,52 @@
       text-decoration: none;
       font-weight: 600;
     }
-.card-topico img {
-  display: block;
-  width: 100%;
-  max-height: 150px;
-  object-fit: cover;
-  border-radius: 6px;
-  margin-bottom: 12px;
-}
-  .card-topico {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-}
 
-.card-topico-texto {
-  flex: 1 1 auto;
-  min-width: 0;
-}
+    .card-topico a:hover {
+      text-decoration: underline;
+    }
 
-.card-topico-img {
-  width: 156px;
-  height: 156px;
-  flex: 0 0 306px;
-  object-fit: cover;
-  border-radius: 8px;
-  display: block;
-}
+    .card-topico-img {
+      width: 132px;
+      height: 132px;
+      flex: 0 0 132px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
 
-@media (max-width: 480px) {
-  .card-topico-img {
-    width: 92px;
-    height: 92px;
-    flex: 0 0 92px;
-  }
-}
-    
+    .rodape {
+      background-color: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 20px 16px;
+      font-size: 0.88rem;
+      border-top: 1px solid #2e3440;
+      margin-top: 32px;
+    }
+
+    .rodape p {
+      margin: 4px 0;
+    }
+
+    @media (max-width: 760px) {
+      .grade-topicos {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .card-topico {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+
+      .card-topico-img {
+        width: 100%;
+        height: 160px;
+        flex: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -147,70 +188,78 @@
 
   <main class="conteudo-mapa">
 
- 
+    <section class="bloco-mapa">
       <h2>Temas Dedicados</h2>
       <div class="grade-topicos">
-<article class="card-topico">
-  <div class="card-topico-texto">
-    <h3>Eletricidade na Prática</h3>
-    <p>Formas de energia, CC, CA, grandezas essenciais e o trajeto da usina até a tomada.</p>
-    <a href="eletricidade.html">Abrir</a>
-  </div>
-  <img
-    class="card-topico-img"
-    src="Gemini_Generated_Image_12896f351df2503d.jpeg"
-    alt="Bobina de cobre elétrica com ondas senoidais e subestação de alta tensão ao fundo"
-    loading="lazy"
-  >
-</article>
+        <article class="card-topico">
+          <div class="card-topico-texto">
+            <h3>Eletricidade na Prática</h3>
+            <p>Formas de energia, CC, CA, grandezas essenciais e o trajeto da usina até a tomada.</p>
+            <a href="eletricidade.html">Abrir</a>
+          </div>
+          <img
+            class="card-topico-img"
+            src="img/Gemini_Generated_Image_12896f351df2503d.jpeg"
+            alt="Bobina de cobre elétrica com ondas senoidais e subestação de alta tensão ao fundo"
+            loading="lazy"
+          >
+        </article>
 
         <article class="card-topico">
-  <div class="card-topico-texto">
-    <h3>Corrente Contínua (CC)</h3>
-    <p>O que é, para que serve, como usar com segurança e diferenças diretas para a CA.</p>
-    <a href="corrente-continua.html">Abrir</a>
-  </div>
-  <img
-    class="card-topico-img"
-    src="img/corrente-eletrica.jpeg"
-    alt="Bateria de corrente contínua com terminais positivo e negativo em bancada técnica"
-    loading="lazy"
-  >
-</article>
-  <article class="card-topico">
-  <div class="card-topico-texto">
-    <h3>Corrente Alternada (CA)</h3>
-    <p>Como funciona a rede de 60 Hz, aplicações residenciais, fase/neutro e diferenças diretas para a CC.</p>
-    <a href="corrente-alternada.html">Abrir</a>
-  </div>
-  <img
-    class="card-topico-img"
-    src="img/corrente-alternada.jpeg"
-    alt="Tomada e esquema de onda senoidal de corrente alternada em bancada técnica"
-    loading="lazy"
-  >
-</article>
+          <div class="card-topico-texto">
+            <h3>Corrente Contínua (CC)</h3>
+            <p>O que é, para que serve, como usar com segurança e diferenças diretas para a CA.</p>
+            <a href="corrente-continua.html">Abrir</a>
+          </div>
+          <img
+            class="card-topico-img"
+            src="img/corrente-eletrica.jpeg"
+            alt="Bateria de corrente contínua com terminais positivo e negativo em bancada técnica"
+            loading="lazy"
+          >
+        </article>
 
-        
+        <article class="card-topico">
+          <div class="card-topico-texto">
+            <h3>Corrente Alternada (CA)</h3>
+            <p>Como funciona a rede de 60 Hz, aplicações residenciais, fase/neutro e diferenças diretas para a CC.</p>
+            <a href="corrente-alternada.html">Abrir</a>
+          </div>
+          <img
+            class="card-topico-img"
+            src="img/corrente-alternada.jpeg"
+            alt="Tomada e esquema de onda senoidal de corrente alternada em bancada técnica"
+            loading="lazy"
+          >
+        </article>
       </div>
     </section>
 
     <section class="bloco-mapa">
       <h2>Situações Comuns de Serviço</h2>
       <div class="grade-topicos">
-
         <!-- MODELO PARA PRÁTICA DE CAMPO: ative quando publicar a página
         <article class="card-topico">
-          <h3>Instalação de Lâmpada</h3>
-          <p>Materiais, ligação segura conforme NR-10 / NBR 5410 e vídeo do canal.</p>
-          <a href="pratica-lampada.html">Abrir</a>
+          <div class="card-topico-texto">
+            <h3>Instalação de Lâmpada</h3>
+            <p>Materiais, ligação segura conforme NR-10 / NBR 5410 e vídeo do canal.</p>
+            <a href="pratica-lampada.html">Abrir</a>
+          </div>
+          <img
+            class="card-topico-img"
+            src="img/pratica-lampada.jpeg"
+            alt="Ligação de lâmpada com interruptor simples em bancada"
+            loading="lazy"
+          >
         </article>
         -->
-
       </div>
     </section>
 
   </main>
+
+  <footer id="rodape-principal" class="rodape"></footer>
+  <script src="menu.js?v=5"></script>
 
 </body>
 </html>
