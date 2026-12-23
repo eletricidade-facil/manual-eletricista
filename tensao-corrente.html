@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tensão e corrente elétrica na prática: o que significam V e A, como medir com segurança e relação com cabos e disjuntores.">
+  <title>Tensão e Corrente Elétrica — Eletricidade Fácil</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8YYJLWMKPB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8YYJLWMKPB');
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #12161f;
+      color: #eef2f7;
+      margin: 0;
+      padding: 0;
+      line-height: 1.65;
+    }
+
+    .topo {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-bottom: 3px solid #f59e0b;
+      padding: 14px 16px;
+    }
+
+    .topo-conteudo {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .marca {
+      text-decoration: none;
+      color: #f59e0b;
+      font-size: 1.25rem;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .marca span { color: #ffffff; }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 16px 44px;
+    }
+
+    .cabecalho-pagina,
+    .secao {
+      background: #1b2230;
+      border: 1px solid #2e3440;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .cabecalho-pagina {
+      border-top: 4px solid #f59e0b;
+    }
+
+    .cabecalho-pagina h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      color: #ffffff;
+    }
+
+    .cabecalho-pagina p {
+      margin: 0;
+      color: #cbd5e1;
+    }
+
+    .secao h2 {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+      color: #7cc4ff;
+      border-left: 4px solid #f59e0b;
+      padding-left: 10px;
+    }
+
+    .grade-comparacao {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .box-item {
+      background: #12161f;
+      border: 1px solid #2e3440;
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .box-item h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      color: #fbbf24;
+    }
+
+    .box-item p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: #dbe3ee;
+    }
+
+    .aviso {
+      background: #2b2110;
+      border: 1px solid #f59e0b;
+      border-radius: 8px;
+      padding: 14px 16px;
+      color: #fde68a;
+      font-size: 0.94rem;
+      margin-top: 12px;
+    }
+
+    .acoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-link {
+      text-decoration: none;
+      background: #0f172a;
+      color: #f59e0b;
+      border: 1px solid #2e3440;
+      font-weight: bold;
+      padding: 10px 15px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+
+    .rodape {
+      background-color: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 18px 16px;
+      font-size: 0.88rem;
+      margin-top: 24px;
+      border-top: 1px solid #2e3440;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topo">
+    <div class="topo-conteudo">
+      <a href="index.html" class="marca">Eletricidade <span>Fácil</span></a>
+      <div id="menu-principal"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="cabecalho-pagina">
+      <h1>Tensão e Corrente Elétrica</h1>
+      <p>Duas grandezas que andam juntas, mas não são a mesma coisa: entender a diferença evita erro de leitura, dimensionamento e proteção.</p>
+    </section>
+
+    <section class="secao">
+      <h2>1. Diferença direta na prática</h2>
+      <div class="grade-comparacao">
+        <div class="box-item">
+          <h3>Tensão (Volt — V)</h3>
+          <p>É a diferença de potencial (a "força" ou pressão elétrica) disponível entre dois pontos, como 12 V na bateria ou 127 V / 220 V na tomada.</p>
+        </div>
+        <div class="box-item">
+          <h3>Corrente (Ampère — A)</h3>
+          <p>É a quantidade de carga passando pelo condutor por segundo. É ela que define o aquecimento do cabo e a escolha do disjuntor.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao">
+      <h2>2. Como isso aparece no serviço</h2>
+      <p>Você pode ter uma tensão alta com pouca corrente (como em cercas ou descargas estáticas) ou uma corrente alta em baixa tensão (como em cabos de partida de bateria). Na instalação residencial, a combinação de tensão e potência determina a corrente que o circuito vai puxar.</p>
+      <div class="aviso">
+        <strong>Cuidado na medição:</strong> Tensão se mede em paralelo (com o circuito energizado). Corrente em série exige atenção redobrada; em campo, o alicate amperímetro costuma ser mais prático e seguro para circuitos CA.
+      </div>
+    </section>
+
+    <section class="secao">
+      <h2>3. Próximos passos no site</h2>
+      <div class="acoes">
+        <a href="ohm.html" class="btn-link">Calculadora Lei de Ohm →</a>
+        <a href="circuitos.html" class="btn-link">Dimensionar Circuitos →</a>
+        <a href="mapa-do-site.html" class="btn-link">Voltar ao Mapa do Site</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="rodape-principal" class="rodape"></footer>
+  <script src="menu.js?v=5"></script>
+</body>
+</html>
