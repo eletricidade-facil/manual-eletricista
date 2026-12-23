@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Disjuntores e proteção elétrica: curvas B, C e D, disjuntor termomagnético, IDR e DPS na prática conforme NBR 5410.">
+  <title>Disjuntores e Proteção | Eletricidade Fácil</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8YYJLWMKPB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8YYJLWMKPB');
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #12161f;
+      color: #eef2f7;
+      line-height: 1.6;
+    }
+    .topo-conteudo {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      border-bottom: 1px solid #2e3440;
+    }
+    .topo-conteudo a { color: #eef2f7; text-decoration: none; font-weight: 600; }
+    .topo-conteudo nav, #menu-principal { display: flex; flex-wrap: wrap; gap: 12px 16px; }
+    .topo-pagina, .conteudo-mapa { max-width: 1100px; margin: 24px auto; padding: 0 20px; }
+    .topo-pagina h1 { margin: 0 0 6px; font-size: 1.8rem; color: #ffffff; }
+    .topo-pagina p { margin: 0; color: #cbd5e1; }
+    .bloco-mapa { margin-bottom: 28px; }
+    .bloco-mapa h2 {
+      margin: 0 0 14px;
+      font-size: 1.3rem;
+      color: #f4f7fb;
+      border-left: 4px solid #2563eb;
+      padding-left: 12px;
+    }
+    .grade-topicos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card-topico {
+      padding: 18px;
+      background: #1b2230;
+      border: 1px solid #2e3440;
+      border-radius: 8px;
+    }
+    .card-topico h3 { margin: 0 0 8px; color: #7cc4ff; font-size: 1.1rem; }
+    .card-topico p { margin: 0; color: #dbe3ee; font-size: 0.96rem; }
+    .aviso-bloco {
+      padding: 16px 18px;
+      background: #1b2230;
+      border: 1px solid #2e3440;
+      border-left: 4px solid #7cc4ff;
+      border-radius: 8px;
+      color: #dbe3ee;
+    }
+    .acoes-linha { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
+    .acoes-linha a { color: #7cc4ff; text-decoration: none; font-weight: 600; }
+    .acoes-linha a:hover { text-decoration: underline; }
+    .rodape {
+      background-color: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 20px 16px;
+      font-size: 0.88rem;
+      border-top: 1px solid #2e3440;
+      margin-top: 32px;
+    }
+    @media (max-width: 760px) { .grade-topicos { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <header class="topo-conteudo">
+    <a href="index.html">⚡ Eletricidade Fácil</a>
+    <nav id="menu-principal"></nav>
+  </header>
+
+  <section class="topo-pagina">
+    <h1>Disjuntores e Proteção</h1>
+    <p>Cada dispositivo no QDC tem um papel diferente: entender curvas, IDR e DPS evita quedas falsas e aumenta a segurança.</p>
+  </section>
+
+  <main class="conteudo-mapa">
+    <section class="bloco-mapa">
+      <h2>Dispositivos Essenciais do Quadro</h2>
+      <div class="grade-topicos">
+        <article class="card-topico">
+          <h3>Disjuntor Termomagnético</h3>
+          <p>Protege o cabo contra sobrecarga (efeito térmico) e curto-circuito (efeito magnético). Não substitui proteção contra choque.</p>
+        </article>
+        <article class="card-topico">
+          <h3>Interruptor / Disjuntor DR (IDR)</h3>
+          <p>Detecta fuga de corrente para a terra e desliga o circuito rapidamente, ajudando na proteção contra choques elétricos.</p>
+        </article>
+        <article class="card-topico">
+          <h3>DPS (Dispositivo de Proteção contra Surtos)</h3>
+          <p>Ajuda a desviar picos de tensão vindos da rede ou de descargas atmosféricas para o aterramento, protegendo aparelhos.</p>
+        </article>
+        <article class="card-topico">
+          <h3>Curvas B, C e D</h3>
+          <p>Curva B: cargas resistivas/leves; Curva C: uso residencial geral e motores moderados; Curva D: picos de partida mais severos.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="bloco-mapa">
+      <h2>Regra de Ouro na Montagem</h2>
+      <div class="aviso-bloco">
+        O disjuntor protege o <strong>condutor</strong>, não apenas o aparelho. Dimensione sempre considerando a bitola do cabo, o método de instalação, o agrupamento e a norma ABNT NBR 5410.
+      </div>
+    </section>
+
+    <section class="bloco-mapa">
+      <h2>Continuar</h2>
+      <div class="acoes-linha">
+        <a href="potencia-consumo.html">← Potência e Consumo</a>
+        <a href="quadro.html">Montagem de QDC →</a>
+        <a href="consulta.html">Consulta Técnica →</a>
+        <a href="mapa-do-site.html">Voltar ao Mapa do Site</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="rodape-principal" class="rodape"></footer>
+  <script src="menu.js?v=5"></script>
+</body>
+</html>
