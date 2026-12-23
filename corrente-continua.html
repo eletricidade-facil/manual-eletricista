@@ -35,19 +35,19 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 16px;
       border-bottom: 1px solid #2e3440;
     }
 
     .topo-conteudo a {
-      color: #7cc4ff;
+      color: #eef2f7;
       text-decoration: none;
       font-weight: 600;
     }
 
     .topo-conteudo a:hover {
-      text-decoration: underline;
+      color: #7cc4ff;
     }
 
     .topo-pagina,
@@ -142,6 +142,28 @@
       border-bottom: 0;
     }
 
+    .rodape-voltar {
+      max-width: 1100px;
+      margin: 0 auto 24px;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .rodape-voltar a {
+      display: inline-block;
+      color: #7cc4ff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 10px 16px;
+      background: #1b2230;
+      border: 1px solid #2e3440;
+      border-radius: 8px;
+    }
+
+    .rodape-voltar a:hover {
+      text-decoration: underline;
+    }
+
     .rodape {
       background-color: #0f172a;
       color: #94a3b8;
@@ -164,7 +186,6 @@
 <body>
 
   <header class="topo-conteudo">
-    <a href="mapa-do-site.html">← Voltar para Mapa do Site</a>
     <a href="index.html">⚡ Eletricidade Fácil</a>
   </header>
 
@@ -238,6 +259,10 @@
       </table>
     </section>
   </main>
+
+  <div class="rodape-voltar">
+    <a href="mapa-do-site.html">← Voltar para Mapa do Site</a>
+  </div>
 
   <footer id="rodape-principal" class="rodape"></footer>
   <script src="menu.js?v=5"></script>
