@@ -3,95 +3,100 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Corrente Contínua (CC) — Manual do Eletricista</title>
-  <style>
-    :root {
-      --fundo: #0f172a;
-      --superficie: #162033;
-      --borda: #2b3a55;
-      --texto: #e2e8f0;
-      --texto-suave: #94a3b8;
-      --destaque: #38bdf8;
-    }
+  <meta name="description" content="Corrente Contínua (CC) na prática: o que é, para que serve, como usar com segurança e diferenças diretas para a CA.">
+  <title>Corrente Contínua (CC) | Eletricidade Fácil</title>
 
-    * {
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8YYJLWMKPB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8YYJLWMKPB');
+  </script>
+
+  <style>
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--fundo);
-      color: var(--texto);
-      line-height: 1.65;
+      font-family: Arial, sans-serif;
+      background: #12161f;
+      color: #eef2f7;
+      line-height: 1.6;
     }
 
-    .topo {
-      max-width: 920px;
+    .topo-conteudo {
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 28px 20px 20px;
-      border-bottom: 1px solid var(--borda);
-    }
-
-    .topo nav {
+      padding: 12px 20px;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid #2e3440;
     }
 
-    .topo nav a {
+    .topo-conteudo a {
+      color: #7cc4ff;
       text-decoration: none;
-      color: var(--texto);
-      background: var(--superficie);
-      border: 1px solid var(--borda);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.95rem;
+      font-weight: 600;
     }
 
-    .topo nav a:hover {
-      border-color: var(--destaque);
-      color: var(--destaque);
+    .topo-conteudo a:hover {
+      text-decoration: underline;
     }
 
-    .topo h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
+    .topo-pagina,
+    .conteudo-mapa {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 20px;
     }
 
-    .topo p {
+    .topo-pagina h1 {
+      margin: 0 0 6px;
+      font-size: 1.8rem;
+      color: #ffffff;
+    }
+
+    .topo-pagina p {
       margin: 0;
-      color: var(--texto-suave);
+      color: #cbd5e1;
     }
 
-    .conteudo {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 24px 20px 48px;
-      display: grid;
-      gap: 20px;
+    .bloco-mapa {
+      margin-bottom: 24px;
+      background: #1b2230;
+      border: 1px solid #2e3440;
+      border-radius: 8px;
+      padding: 20px;
     }
 
-    .conteudo section {
-      background: var(--superficie);
-      border: 1px solid var(--borda);
-      border-radius: 12px;
-      padding: 20px 22px;
-    }
-
-    .conteudo h2 {
+    .bloco-mapa h2 {
       margin: 0 0 12px;
-      font-size: 1.25rem;
-      color: var(--destaque);
+      font-size: 1.3rem;
+      color: #f4f7fb;
+      border-left: 4px solid #2563eb;
+      padding-left: 12px;
     }
 
-    .conteudo ul {
+    .bloco-mapa p {
+      margin: 0;
+      color: #dbe3ee;
+      font-size: 0.96rem;
+    }
+
+    .bloco-mapa ul {
       margin: 0;
       padding-left: 20px;
+      color: #dbe3ee;
     }
 
-    .conteudo li + li {
+    .bloco-mapa li + li {
       margin-top: 8px;
     }
 
@@ -99,18 +104,19 @@
       width: 100%;
       max-height: 320px;
       object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid var(--borda);
+      border-radius: 8px;
+      border: 1px solid #2e3440;
       display: block;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     code {
-      background: rgba(15, 23, 42, 0.7);
-      border: 1px solid var(--borda);
+      background: #12161f;
+      border: 1px solid #2e3440;
       padding: 1px 6px;
       border-radius: 5px;
       font-size: 0.92em;
+      color: #7cc4ff;
     }
 
     table {
@@ -124,16 +130,26 @@
     td {
       text-align: left;
       padding: 12px;
-      border-bottom: 1px solid var(--borda);
+      border-bottom: 1px solid #2e3440;
     }
 
     th {
-      color: var(--destaque);
-      background: rgba(15, 23, 42, 0.45);
+      color: #7cc4ff;
+      background: #12161f;
     }
 
     tr:last-child td {
       border-bottom: 0;
+    }
+
+    .rodape {
+      background-color: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 20px 16px;
+      font-size: 0.88rem;
+      border-top: 1px solid #2e3440;
+      margin-top: 32px;
     }
 
     @media (max-width: 640px) {
@@ -146,18 +162,19 @@
   </style>
 </head>
 <body>
+
   <header class="topo-conteudo">
-    
-  </header>
-  <header class="topo">
+    <a href="mapa-do-site.html">← Voltar para Mapa do Site</a>
     <a href="index.html">⚡ Eletricidade Fácil</a>
-    <nav id="menu-principal"></nav>
-    <h1>Corrente Contínua (CC)</h1>
-    <p>Fluxo unidirecional de cargas elétricas, aplicações práticas e comparação com a CA.</p>
   </header>
 
-  <main class="conteudo">
-    <section>
+  <section class="topo-pagina">
+    <h1>Corrente Contínua (CC)</h1>
+    <p>Fluxo unidirecional de cargas elétricas, aplicações práticas e comparação com a CA.</p>
+  </section>
+
+  <main class="conteudo-mapa">
+    <section class="bloco-mapa">
       <h2>O que é Corrente Contínua</h2>
       <p>Na corrente contínua (CC ou DC), os elétrons se deslocam sempre no mesmo sentido, entre polos definidos (positivo <strong>+</strong> e negativo <strong>−</strong>). Diferente da rede da concessionária, a tensão tende a manter polaridade constante.</p>
       <img
@@ -168,7 +185,7 @@
       >
     </section>
 
-    <section>
+    <section class="bloco-mapa">
       <h2>Para que serve</h2>
       <ul>
         <li><strong>Armazenamento e mobilidade:</strong> baterias de motos, carros, nobreaks e bancos solares.</li>
@@ -177,7 +194,7 @@
       </ul>
     </section>
 
-    <section>
+    <section class="bloco-mapa">
       <h2>Como usar com segurança</h2>
       <ul>
         <li><strong>Confira a polaridade antes de energizar:</strong> inverter <code>+</code> e <code>−</code> pode queimar módulos e capacitores.</li>
@@ -186,7 +203,7 @@
       </ul>
     </section>
 
-    <section>
+    <section class="bloco-mapa">
       <h2>Diferença entre CC e CA</h2>
       <table>
         <thead>
@@ -221,9 +238,9 @@
       </table>
     </section>
   </main>
-  <nav aria-label="Navegação da página">
-      <a href="mapa-do-site.html">← Voltar para Mapa do Site</a>
-      <a href="index.html">Início</a>
-    </nav>
+
+  <footer id="rodape-principal" class="rodape"></footer>
+  <script src="menu.js?v=5"></script>
+
 </body>
 </html>
