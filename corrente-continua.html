@@ -198,14 +198,30 @@
     .topo-conteudo a:hover {
       color: #7cc4ff;
     }
-    
+    .topo-conteudo .marca {
+  color: #ea580c; /* laranja escuro */
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.topo-conteudo .marca span {
+  color: #ffffff; /* branco */
+}
+
+.topo-conteudo .marca:hover {
+  color: #f97316;
+}
   </style>
 </head>
 <body>
 
 <header class="topo-conteudo">
-    <a href="index.html">⚡ Eletricidade Fácil</a>
-  </header>
+  <a href="index.html" class="marca">⚡ Eletricidade <span>Fácil</span></a>
+</header>
   <section class="topo-pagina">
     <h1>Corrente Contínua (CC)</h1>
     <p>Fluxo unidirecional de cargas elétricas, aplicações práticas e comparação com a CA.</p>
